@@ -107,11 +107,15 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
                             <span>#SiapBerprestasi · #MasaDepanCerah · Grade A+</span>
                         </div>
 
-                        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
-                            PPDB Penerimaan Peserta Didik Baru{' '}
-                            <span className="text-yellow-300">SMK Al-Mujtama'</span>
+                        <h1 className="tracking-tight">
+                            <span className="block text-base sm:text-xl lg:text-2xl font-bold text-emerald-100 leading-snug">
+                                PPDB Penerimaan Peserta Didik Baru
+                            </span>
+                            <span className="block text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-yellow-300 leading-tight mt-0.5">
+                                SMK Al-Mujtama'
+                            </span>
                         </h1>
-                        <h2 className="mt-2.5 text-lg sm:text-xl lg:text-2xl font-bold text-emerald-100">
+                        <h2 className="mt-1.5 text-sm sm:text-base lg:text-lg font-bold text-white/90">
                             Tahun Ajaran {academicYear}
                         </h2>
                         <p className="mt-4 text-sm sm:text-base text-emerald-50 leading-relaxed max-w-lg mx-auto md:mx-0">
