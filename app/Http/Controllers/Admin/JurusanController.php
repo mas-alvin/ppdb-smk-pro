@@ -4,22 +4,36 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Jurusan;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class JurusanController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
-        $jurusans = Jurusan::all();
-        return view('pages.admin.jurusan.index', compact('jurusans'));
+        $jurusans = Jurusan::orderBy('id')->get()->map(fn ($j) => [
+            'id' => $j->id,
+            'nama_jurusan' => $j->nama_jurusan,
+            'kode_jurusan' => $j->kode_jurusan,
+            'deskripsi' => $j->deskripsi,
+            'is_active' => (bool) $j->is_active,
+        ]);
+
+        return Inertia::render('Admin/Jurusan/Index', [
+            'jurusans' => $jurusans,
+        ]);
     }
 
-    public function create()
+    public function create(): Response
     {
-        return view('pages.admin.jurusan.create');
+        return Inertia::render('Admin/Jurusan/Form', [
+            'jurusan' => null,
+        ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'nama_jurusan' => 'required|string|max:255',
@@ -28,17 +42,25 @@ class JurusanController extends Controller
             'is_active' => 'required|boolean',
         ]);
 
-        Jurusan::create($request->all());
+        Jurusan::create($request->only(['nama_jurusan', 'kode_jurusan', 'deskripsi', 'is_active']));
 
         return redirect()->route('admin.jurusan.index')->with('success', 'Jurusan berhasil ditambahkan.');
     }
 
-    public function edit(Jurusan $jurusan)
+    public function edit(Jurusan $jurusan): Response
     {
-        return view('pages.admin.jurusan.edit', compact('jurusan'));
+        return Inertia::render('Admin/Jurusan/Form', [
+            'jurusan' => [
+                'id' => $jurusan->id,
+                'nama_jurusan' => $jurusan->nama_jurusan,
+                'kode_jurusan' => $jurusan->kode_jurusan,
+                'deskripsi' => $jurusan->deskripsi,
+                'is_active' => (bool) $jurusan->is_active,
+            ],
+        ]);
     }
 
-    public function update(Request $request, Jurusan $jurusan)
+    public function update(Request $request, Jurusan $jurusan): RedirectResponse
     {
         $request->validate([
             'nama_jurusan' => 'required|string|max:255',
@@ -47,14 +69,15 @@ class JurusanController extends Controller
             'is_active' => 'required|boolean',
         ]);
 
-        $jurusan->update($request->all());
+        $jurusan->update($request->only(['nama_jurusan', 'kode_jurusan', 'deskripsi', 'is_active']));
 
         return redirect()->route('admin.jurusan.index')->with('success', 'Jurusan berhasil diperbarui.');
     }
 
-    public function destroy(Jurusan $jurusan)
+    public function destroy(Jurusan $jurusan): RedirectResponse
     {
         $jurusan->delete();
+
         return redirect()->route('admin.jurusan.index')->with('success', 'Jurusan berhasil dihapus.');
     }
 }
