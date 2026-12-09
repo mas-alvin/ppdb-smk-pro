@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { BookOpen, Home, Info, Menu, Phone, School, X } from 'lucide-react';
+import { BookOpen, Home, Info, LayoutDashboard, Menu, Phone, School, ShieldCheck, User, X } from 'lucide-react';
 import { setLandingMobileMenuOpen } from '../store/slices/uiSlice';
 
 const MENU_ITEMS = [
@@ -18,11 +18,9 @@ export default function PublicNavbar() {
     const dispatch = useDispatch();
     const mobileMenuOpen = useSelector((state) => state.ui.landingMobileMenuOpen);
 
-    const authHref = auth?.user
-        ? auth.user.role === 'admin'
-            ? '/admin/dashboard'
-            : '/dashboard'
-        : '/login';
+    const isAdmin = auth?.user?.role === 'admin';
+    const authHref = auth?.user ? (isAdmin ? '/admin/dashboard' : '/dashboard') : '/login';
+    const authLabel = isAdmin ? 'Panel Admin' : 'Portal Siswa';
 
     const isActive = (href) => {
         if (href === '/') return currentUrl === '/';
@@ -66,19 +64,41 @@ export default function PublicNavbar() {
                     ))}
                 </nav>
 
-                <div className="hidden lg:flex items-center gap-3 shrink-0">
-                    <Link
-                        href="/register"
-                        className="bg-green-800 hover:bg-green-900 text-white text-sm px-4 py-1.5 rounded-md font-extrabold transition shadow-sm"
-                    >
-                        DAFTAR
-                    </Link>
-                    <Link
-                        href={authHref}
-                        className="border border-green-800 text-green-900 text-sm font-bold rounded-md px-3.5 py-1.5 hover:bg-green-800 hover:text-white transition"
-                    >
-                        {auth?.user ? 'Dashboard' : 'MASUK'}
-                    </Link>
+                <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+                    {auth?.user ? (
+                        <>
+                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-emerald-50 border border-emerald-200 text-green-900 text-xs font-bold">
+                                <span className="size-2 rounded-full bg-emerald-500 shrink-0" />
+                                <span className="max-w-[130px] truncate">{auth.user.name}</span>
+                            </div>
+                            <Link
+                                href={authHref}
+                                className="inline-flex items-center gap-1.5 bg-green-800 hover:bg-green-900 text-white text-sm px-4 py-1.5 rounded-md font-extrabold transition shadow-sm"
+                            >
+                                {isAdmin ? (
+                                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                                ) : (
+                                    <LayoutDashboard className="w-4 h-4 shrink-0" />
+                                )}
+                                <span>{authLabel}</span>
+                            </Link>
+                        </>
+                    ) : (
+                        <>
+                            <Link
+                                href="/register"
+                                className="bg-green-800 hover:bg-green-900 text-white text-sm px-4 py-1.5 rounded-md font-extrabold transition shadow-sm"
+                            >
+                                DAFTAR
+                            </Link>
+                            <Link
+                                href={authHref}
+                                className="border border-green-800 text-green-900 text-sm font-bold rounded-md px-3.5 py-1.5 hover:bg-green-800 hover:text-white transition"
+                            >
+                                MASUK
+                            </Link>
+                        </>
+                    )}
                 </div>
 
                 <button
@@ -108,21 +128,46 @@ export default function PublicNavbar() {
                             <span>{mobileLabel}</span>
                         </Link>
                     ))}
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-3 mt-2 border-t border-slate-100">
-                        <Link
-                            href="/register"
-                            onClick={() => dispatch(setLandingMobileMenuOpen(false))}
-                            className="flex-1 text-center bg-green-800 hover:bg-green-900 text-white px-4 py-2.5 rounded-md font-extrabold transition"
-                        >
-                            DAFTAR
-                        </Link>
-                        <Link
-                            href={authHref}
-                            onClick={() => dispatch(setLandingMobileMenuOpen(false))}
-                            className="flex-1 text-center border border-green-800 text-green-900 rounded-md px-4 py-2.5 hover:bg-green-800 hover:text-white transition"
-                        >
-                            {auth?.user ? 'Dashboard' : 'MASUK'}
-                        </Link>
+                    <div className="flex flex-col gap-2.5 pt-3 mt-2 border-t border-slate-100">
+                        {auth?.user ? (
+                            <>
+                                <div className="flex items-center gap-2.5 px-3 py-2 rounded-md bg-emerald-50 border border-emerald-200 text-xs font-bold text-green-950">
+                                    <User className="w-4 h-4 text-emerald-700 shrink-0" />
+                                    <span className="truncate">
+                                        Login: {auth.user.name} ({isAdmin ? 'Admin' : 'Siswa'})
+                                    </span>
+                                </div>
+                                <Link
+                                    href={authHref}
+                                    onClick={() => dispatch(setLandingMobileMenuOpen(false))}
+                                    className="inline-flex items-center justify-center gap-2 bg-green-800 hover:bg-green-900 text-white px-4 py-2.5 rounded-md font-extrabold transition"
+                                >
+                                    {isAdmin ? (
+                                        <ShieldCheck className="w-4 h-4" />
+                                    ) : (
+                                        <LayoutDashboard className="w-4 h-4" />
+                                    )}
+                                    <span>Kembali ke {authLabel}</span>
+                                </Link>
+                            </>
+                        ) : (
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                                <Link
+                                    href="/register"
+                                    onClick={() => dispatch(setLandingMobileMenuOpen(false))}
+                                    className="flex-1 text-center bg-green-800 hover:bg-green-900 text-white px-4 py-2.5 rounded-md font-extrabold transition"
+                                >
+                                    DAFTAR
+                                </Link>
+                                <Link
+                                    href={authHref}
+                                    onClick={() => dispatch(setLandingMobileMenuOpen(false))}
+                                    className="flex-1 text-center border border-green-800 text-green-900 rounded-md px-4 py-2.5 hover:bg-green-800 hover:text-white transition"
+                                >
+                                    MASUK
+                                </Link>
+                            </div>
+                        )}
                     </div>
                 </div>
             )}

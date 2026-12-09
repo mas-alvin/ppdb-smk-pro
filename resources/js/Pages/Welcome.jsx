@@ -46,7 +46,10 @@ const FEATURED_MAJORS = [
 ];
 
 export default function Welcome({ jurusans = [], activeWave = null }) {
-    const { appSettings, currentYear } = usePage().props;
+    const { auth, appSettings, currentYear } = usePage().props;
+    const isLoggedIn = Boolean(auth?.user);
+    const panelHref = auth?.user?.role === 'admin' ? '/admin/dashboard' : '/dashboard';
+    const panelLabel = auth?.user?.role === 'admin' ? 'KEMBALI KE PANEL ADMIN' : 'BUKA PORTAL SISWA';
 
     const [statusQuery, setStatusQuery] = useState('');
     const [checking, setChecking] = useState(false);
@@ -124,10 +127,10 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
 
                         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 sm:gap-4">
                             <Link
-                                href="/register"
+                                href={isLoggedIn ? panelHref : '/register'}
                                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-green-950 font-extrabold px-6 py-3 rounded-md shadow-lg shadow-green-950/30 transition"
                             >
-                                DAFTAR SEKARANG <ArrowRight className="w-5 h-5" />
+                                {isLoggedIn ? panelLabel : 'DAFTAR SEKARANG'} <ArrowRight className="w-5 h-5" />
                             </Link>
                             <Link
                                 href="/profile"

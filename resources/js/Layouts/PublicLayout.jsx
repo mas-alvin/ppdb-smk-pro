@@ -5,7 +5,7 @@ import FlashToastListener from '../components/FlashToastListener';
 import PublicNavbar from '../components/PublicNavbar';
 
 export default function PublicLayout({ title = "PPDB SMK Al-Mujtama'", children }) {
-    const { currentYear } = usePage().props;
+    const { auth, currentYear } = usePage().props;
 
     return (
         <div className="font-[family-name:var(--font-landing)] bg-white text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
@@ -94,16 +94,35 @@ export default function PublicLayout({ title = "PPDB SMK Al-Mujtama'", children 
                     <div>
                         <p className="font-extrabold text-base text-yellow-400 mb-3">Tautan Penting</p>
                         <ul className="space-y-2 text-emerald-100/80">
-                            <li>
-                                <Link href="/login" className="hover:text-white transition">
-                                    Masuk Portal
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/register" className="hover:text-white transition">
-                                    Daftar Akun Baru
-                                </Link>
-                            </li>
+                            {auth?.user ? (
+                                <li>
+                                    <Link
+                                        href={
+                                            auth.user.role === 'admin'
+                                                ? '/admin/dashboard'
+                                                : '/dashboard'
+                                        }
+                                        className="hover:text-white transition font-semibold text-white"
+                                    >
+                                        {auth.user.role === 'admin'
+                                            ? 'Kembali ke Panel Admin'
+                                            : 'Buka Portal Siswa'}
+                                    </Link>
+                                </li>
+                            ) : (
+                                <>
+                                    <li>
+                                        <Link href="/login" className="hover:text-white transition">
+                                            Masuk Portal
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/register" className="hover:text-white transition">
+                                            Daftar Akun Baru
+                                        </Link>
+                                    </li>
+                                </>
+                            )}
                         </ul>
                     </div>
                 </div>
