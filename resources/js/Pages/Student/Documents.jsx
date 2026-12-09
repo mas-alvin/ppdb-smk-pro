@@ -82,28 +82,21 @@ export default function Documents({ documents = {}, hasRegistration = false }) {
 
     return (
         <StudentLayout title="Dokumen Persyaratan">
-            {/* Hero Header Hijau */}
-            <section
-                className="bg-green-900 bg-cover bg-center text-white py-10 sm:py-14"
-                style={{ backgroundImage: "url('/images/bg-green.webp')" }}
-            >
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                    <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 rounded-full px-3.5 py-1 text-xs font-bold mb-4">
-                        <FileText className="w-4 h-4 text-yellow-400" />
-                        <span>Kelengkapan Berkas PPDB</span>
-                    </div>
-                    <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight mb-2">
-                        Dokumen Persyaratan
-                    </h1>
-                    <p className="text-sm sm:text-base text-emerald-50 max-w-2xl mx-auto leading-relaxed">
-                        Unggah dokumen pendukung untuk memverifikasi data pendaftaran Anda dengan jelas dan akurat.
-                    </p>
-                </div>
-            </section>
-
-            {/* Konten Putih */}
-            <section className="py-10 sm:py-12 bg-white">
+            <section className="py-8 sm:py-10 bg-white">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6">
+                    {/* Header Putih Bersih Tanpa Gambar BG */}
+                    <div className="pb-6 mb-8 border-b border-slate-100">
+                        <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-green-800 rounded-full px-3.5 py-1 text-xs font-bold mb-3">
+                            <FileText className="w-4 h-4 text-green-700" />
+                            <span>Kelengkapan Berkas PPDB</span>
+                        </div>
+                        <h1 className="text-2xl sm:text-3xl font-extrabold text-green-950 leading-tight mb-2">
+                            Dokumen Persyaratan
+                        </h1>
+                        <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                            Unggah dokumen pendukung untuk memverifikasi data pendaftaran Anda dengan jelas dan akurat.
+                        </p>
+                    </div>
 
                     <div className="grid grid-cols-1 gap-6">
                         {DOC_TYPES.map((info) => {

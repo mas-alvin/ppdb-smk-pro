@@ -29,66 +29,59 @@ export default function Dashboard({
 
     return (
         <StudentLayout title="Dashboard">
-            {/* Hero Banner Hijau (Seragam dengan Landing Page) */}
-            <section
-                className="bg-green-900 bg-cover bg-center text-white py-10 sm:py-14"
-                style={{ backgroundImage: "url('/images/bg-green.webp')" }}
-            >
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div>
-                        <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 rounded-full px-3.5 py-1 text-xs font-bold mb-4">
-                            <User className="w-3.5 h-3.5 text-yellow-400" />
-                            <span>Portal Calon Peserta Didik</span>
-                        </div>
-
-                        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
-                            Selamat Datang,{' '}
-                            <span className="text-yellow-300">{user?.name}!</span>
-                        </h1>
-
-                        <p className="text-emerald-50/90 mt-2 text-sm sm:text-base max-w-xl">
-                            Kelola formulir pendaftaran, unggah berkas persyaratan, dan pantau progres verifikasi Anda di sini.
-                        </p>
-
-                        {registration && (
-                            <div className="mt-5 flex flex-wrap gap-3">
-                                <a
-                                    href="/pendaftaran/download-bukti"
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-yellow-400 hover:bg-yellow-300 text-green-950 text-xs sm:text-sm font-extrabold transition shadow-lg shadow-green-950/20"
-                                >
-                                    <FileDown className="w-4 h-4" />
-                                    Unduh Bukti Pendaftaran (PDF)
-                                </a>
-                                <Link
-                                    href="/status"
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-bold transition"
-                                >
-                                    <Eye className="w-4 h-4" />
-                                    Lihat Status
-                                </Link>
-                            </div>
-                        )}
-                    </div>
-
-                    <div className="flex items-center gap-4 bg-white/10 border border-white/20 rounded-lg px-5 py-4 backdrop-blur-xs self-start lg:self-center shrink-0">
-                        <div className="size-11 rounded-lg bg-yellow-400 flex items-center justify-center text-green-950 shrink-0 shadow-md">
-                            <User className="w-5 h-5" />
-                        </div>
-                        <div>
-                            <p className="text-[11px] font-bold text-emerald-100/80 uppercase tracking-wider">
-                                No. Registrasi
-                            </p>
-                            <p className="text-base sm:text-lg font-extrabold text-white mt-0.5">
-                                {registration ? registration.reg_number : 'Belum Terdaftar'}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Konten Putih Utama */}
-            <section className="py-10 sm:py-12 bg-white">
+            <section className="py-8 sm:py-10 bg-white">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6">
+                    {/* Header Putih Bersih Tanpa Gambar BG */}
+                    <div className="pb-6 mb-8 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div>
+                            <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-green-800 rounded-full px-3.5 py-1 text-xs font-bold mb-3">
+                                <User className="w-3.5 h-3.5 text-green-700" />
+                                <span>Portal Calon Peserta Didik</span>
+                            </div>
+
+                            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-green-950 leading-tight">
+                                Selamat Datang,{' '}
+                                <span className="text-green-700">{user?.name}!</span>
+                            </h1>
+
+                            <p className="text-slate-600 mt-2 text-sm sm:text-base max-w-xl">
+                                Kelola formulir pendaftaran, unggah berkas persyaratan, dan pantau progres verifikasi Anda di sini.
+                            </p>
+
+                            {registration && (
+                                <div className="mt-5 flex flex-wrap gap-3">
+                                    <a
+                                        href="/pendaftaran/download-bukti"
+                                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-green-800 hover:bg-green-900 text-white text-xs sm:text-sm font-extrabold transition shadow-sm"
+                                    >
+                                        <FileDown className="w-4 h-4" />
+                                        Unduh Bukti Pendaftaran (PDF)
+                                    </a>
+                                    <Link
+                                        href="/status"
+                                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white hover:bg-emerald-50 border border-green-800 text-green-900 text-xs sm:text-sm font-bold transition"
+                                    >
+                                        <Eye className="w-4 h-4" />
+                                        Lihat Status
+                                    </Link>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="flex items-center gap-4 bg-emerald-50/70 border border-emerald-200 rounded-lg px-5 py-4 self-start lg:self-center shrink-0">
+                            <div className="size-11 rounded-lg bg-green-900 flex items-center justify-center text-yellow-400 shrink-0 shadow-sm">
+                                <User className="w-5 h-5" />
+                            </div>
+                            <div>
+                                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                    No. Registrasi
+                                </p>
+                                <p className="text-base sm:text-lg font-extrabold text-green-950 mt-0.5">
+                                    {registration ? registration.reg_number : 'Belum Terdaftar'}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
 
                 {/* Grid Layout */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
