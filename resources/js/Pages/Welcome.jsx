@@ -1,15 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
-import axios from 'axios';
-import { toast } from 'react-toastify';
 import {
     ArrowRight,
     Award,
     BookOpen,
+    Building2,
     Camera,
-    CheckCircle2,
     ChevronRight,
-    Clock,
     Heart,
     Laptop,
     Mail,
@@ -17,8 +14,6 @@ import {
     Phone,
     PlaySquare,
     Users,
-    X,
-    XCircle,
 } from 'lucide-react';
 import FlashToastListener from '../components/FlashToastListener';
 import PublicNavbar from '../components/PublicNavbar';
@@ -51,10 +46,6 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
     const panelHref = auth?.user?.role === 'admin' ? '/admin/dashboard' : '/dashboard';
     const panelLabel = auth?.user?.role === 'admin' ? 'KEMBALI KE PANEL ADMIN' : 'BUKA PORTAL SISWA';
 
-    const [statusQuery, setStatusQuery] = useState('');
-    const [checking, setChecking] = useState(false);
-    const [statusResult, setStatusResult] = useState(null);
-
     const academicYear = appSettings?.academic_year || '2026/2027';
     const schoolAddress =
         appSettings?.school_address ||
@@ -62,30 +53,6 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
 
     const jurusanList =
         jurusans.length > 0 ? jurusans.map((j) => j.nama_jurusan) : DEFAULT_JURUSAN;
-
-    const handleCheckStatus = async (e) => {
-        e.preventDefault();
-        if (!statusQuery.trim()) {
-            toast.warning('Masukkan nomor pendaftaran atau NISN terlebih dahulu.');
-            return;
-        }
-
-        setChecking(true);
-        setStatusResult(null);
-
-        try {
-            const response = await axios.post('/cek-status', { query: statusQuery.trim() });
-            setStatusResult(response.data.registration);
-            toast.success('Data pendaftaran ditemukan!');
-        } catch (error) {
-            const message =
-                error?.response?.data?.message ||
-                'Data pendaftaran tidak ditemukan. Periksa kembali nomor pendaftaran atau NISN.';
-            toast.error(message);
-        } finally {
-            setChecking(false);
-        }
-    };
 
     return (
         <div className="font-[family-name:var(--font-landing)] min-h-screen bg-white text-slate-800 overflow-x-hidden">
@@ -178,78 +145,98 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
                     </div>
                 </section>
 
-                {/* CEK STATUS (kotak hijau) + JALUR */}
-                <section id="daftar" className="max-w-4xl mx-auto px-4 sm:px-6">
-                    <div className="bg-lime-cta rounded-lg p-5 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-4 sm:gap-6 items-center text-slate-900 shadow-xl">
-                        <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-green-950 leading-snug text-center md:text-left">
-                            Cek status pendaftaranmu di sini
-                        </h3>
-                        <form className="flex flex-col sm:flex-row gap-3 min-w-0" onSubmit={handleCheckStatus}>
-                            <input
-                                type="text"
-                                value={statusQuery}
-                                onChange={(e) => setStatusQuery(e.target.value)}
-                                placeholder="Masukkan nomor pendaftaran / NISN"
-                                className="flex-1 min-w-0 rounded-md border border-green-700/30 bg-white px-4 py-3 text-sm sm:text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-800"
-                            />
-                            <button
-                                type="submit"
-                                disabled={checking}
-                                className="w-full sm:w-auto bg-green-900 hover:bg-green-950 text-white font-bold px-6 py-3 rounded-md transition disabled:opacity-60 cursor-pointer shadow-md shrink-0"
-                            >
-                                {checking ? 'Mengecek...' : 'Cek Status'}
-                            </button>
-                        </form>
-                    </div>
-
-                    {/* Hasil Cek Status */}
-                    {statusResult && (
-                        <div className="mt-4 bg-white text-slate-800 rounded-lg p-4 sm:p-5 shadow-xl border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div className="flex items-start gap-3 min-w-0">
-                                <div
-                                    className={`p-2 rounded-lg shrink-0 ${
-                                        statusResult.status === 'verified'
-                                            ? 'bg-emerald-100 text-emerald-700'
-                                            : statusResult.status === 'rejected'
-                                              ? 'bg-red-100 text-red-700'
-                                              : 'bg-amber-100 text-amber-700'
-                                    }`}
-                                >
-                                    {statusResult.status === 'verified' ? (
-                                        <CheckCircle2 className="w-6 h-6" />
-                                    ) : statusResult.status === 'rejected' ? (
-                                        <XCircle className="w-6 h-6" />
-                                    ) : (
-                                        <Clock className="w-6 h-6" />
-                                    )}
+                {/* BEKERJA SAMA DENGAN PERUSAHAAN (kotak putih) + JALUR */}
+                <section id="daftar" className="max-w-5xl mx-auto px-4 sm:px-6">
+                    <div className="bg-white rounded-lg p-6 sm:p-8 text-slate-900 shadow-xl border border-slate-100">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                            <div className="flex items-center gap-2.5 justify-center sm:justify-start">
+                                <div className="size-9 rounded-md bg-emerald-50 border border-emerald-200 flex items-center justify-center text-green-800 shrink-0">
+                                    <Building2 className="w-5 h-5" />
                                 </div>
-                                <div className="min-w-0">
-                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                        {statusResult.reg_number} · NISN {statusResult.nisn}
+                                <div>
+                                    <p className="text-[11px] font-extrabold text-green-700 uppercase tracking-[0.18em]">
+                                        Mitra Industri &amp; Dunia Kerja
                                     </p>
-                                    <p className="text-base font-extrabold text-slate-900 break-words">
-                                        {statusResult.nama_lengkap}
-                                    </p>
-                                    <p className="text-sm text-slate-600">
-                                        Jurusan:{' '}
-                                        <span className="font-semibold">{statusResult.jurusan}</span> (
-                                        {statusResult.wave})
-                                    </p>
-                                    <p className="text-xs font-bold mt-1 text-green-800">
-                                        Status: {statusResult.status_label}
-                                    </p>
+                                    <h3 className="text-lg sm:text-xl font-extrabold text-green-950 leading-snug">
+                                        Bekerja Sama dengan Perusahaan
+                                    </h3>
                                 </div>
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => setStatusResult(null)}
-                                className="self-end sm:self-center text-slate-400 hover:text-slate-600 p-1"
-                                aria-label="Tutup hasil"
-                            >
-                                <X className="w-5 h-5" />
-                            </button>
+                            <span className="text-xs font-semibold text-slate-500 text-center sm:text-right">
+                                Link &amp; Match Pendidikan Vokasi
+                            </span>
                         </div>
-                    )}
+
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                            {/* Partner 1: Telkom Indonesia */}
+                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
+                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+                                    <circle cx="18" cy="18" r="16" fill="#FEE2E2" />
+                                    <path d="M12 13h12l-2 4h-4v8h-4v-8h-4l2-4z" fill="#DC2626" />
+                                    <circle cx="25" cy="12" r="2.5" fill="#991B1B" />
+                                </svg>
+                                <span className="text-xs font-extrabold text-slate-700 text-center">
+                                    Telkom Indonesia
+                                </span>
+                            </div>
+
+                            {/* Partner 2: MikroTik Academy */}
+                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
+                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+                                    <rect x="4" y="6" width="28" height="24" rx="6" fill="#DCFCE7" />
+                                    <path d="M11 23V13l7 5 7-5v10" stroke="#15803D" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                                <span className="text-xs font-extrabold text-slate-700 text-center">
+                                    MikroTik Academy
+                                </span>
+                            </div>
+
+                            {/* Partner 3: Axioo Class */}
+                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
+                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+                                    <rect x="4" y="6" width="28" height="24" rx="6" fill="#DBEAFE" />
+                                    <path d="M18 10l8 16h-4l-4-8-4 8h-4l8-16z" fill="#1D4ED8" />
+                                </svg>
+                                <span className="text-xs font-extrabold text-slate-700 text-center">
+                                    Axioo Class
+                                </span>
+                            </div>
+
+                            {/* Partner 4: Bank BRI */}
+                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
+                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+                                    <rect x="4" y="6" width="28" height="24" rx="6" fill="#E0E7FF" />
+                                    <rect x="10" y="12" width="16" height="12" rx="2" stroke="#1E40AF" strokeWidth="2.5" fill="none" />
+                                    <path d="M10 17h16" stroke="#F59E0B" strokeWidth="2.5" />
+                                </svg>
+                                <span className="text-xs font-extrabold text-slate-700 text-center">
+                                    Bank BRI
+                                </span>
+                            </div>
+
+                            {/* Partner 5: PLN Nusantara */}
+                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
+                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+                                    <circle cx="18" cy="18" r="16" fill="#FEF3C7" />
+                                    <path d="M20 8l-8 11h6l-2 9 8-11h-6l2-9z" fill="#D97706" />
+                                </svg>
+                                <span className="text-xs font-extrabold text-slate-700 text-center">
+                                    PLN Nusantara
+                                </span>
+                            </div>
+
+                            {/* Partner 6: Gamelab Indonesia */}
+                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
+                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+                                    <rect x="4" y="6" width="28" height="24" rx="6" fill="#D1FAE5" />
+                                    <path d="M14 14l-4 4 4 4M22 14l4 4-4 4M19 13l-2 10" stroke="#047857" strokeWidth="2.3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                                <span className="text-xs font-extrabold text-slate-700 text-center">
+                                    Gamelab ID
+                                </span>
+                            </div>
+                        </div>
+                    </div>
 
                     {/* Jalur */}
                     <div id="jalur" className="mt-6 flex flex-wrap justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-bold">
