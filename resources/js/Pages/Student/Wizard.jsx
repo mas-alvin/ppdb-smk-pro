@@ -11,6 +11,7 @@ import {
     Building,
     Calendar,
     CalendarOff,
+    Check,
     CheckCircle,
     Clock,
     CreditCard,
@@ -247,68 +248,94 @@ export default function Wizard({ registration = null, jurusans = [], activeWave 
 
     return (
         <StudentLayout title="Pendaftaran Siswa Baru">
-            {/* Hero Header Hijau */}
-            <section
-                className="bg-green-900 bg-cover bg-center text-white py-10 sm:py-14"
-                style={{ backgroundImage: "url('/images/bg-green.webp')" }}
-            >
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                    <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 rounded-full px-3.5 py-1 text-xs font-bold mb-4">
-                        <GraduationCap className="w-4 h-4 text-yellow-400" />
-                        <span>Formulir PPDB Online</span>
-                    </div>
-                    <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight mb-2">
-                        Formulir Pendaftaran
-                    </h1>
-                    <p className="text-sm sm:text-base text-emerald-50 max-w-2xl mx-auto leading-relaxed">
-                        Lengkapi data diri, orang tua, periodik, dan sekolah asal dengan teliti sesuai dokumen asli.
-                    </p>
-                </div>
-            </section>
-
-            {/* Konten Putih */}
-            <section className="py-10 sm:py-12 bg-white">
+            <section className="py-8 sm:py-10 bg-white">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6">
                     {!registration ? (
                         <>
+                            {/* Header Putih Bersih Tanpa Gambar BG */}
+                            <div className="text-center pb-6 mb-8 border-b border-slate-100">
+                                <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-green-800 rounded-full px-3.5 py-1 text-xs font-bold mb-3">
+                                    <GraduationCap className="w-4 h-4 text-green-700" />
+                                    <span>Formulir PPDB Online</span>
+                                </div>
+                                <h1 className="text-2xl sm:text-3xl font-extrabold text-green-950 leading-tight mb-2">
+                                    Formulir Pendaftaran
+                                </h1>
+                                <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                                    Lengkapi data diri, orang tua, periodik, dan sekolah asal dengan teliti sesuai dokumen asli.
+                                </p>
+                            </div>
 
-                            {/* Step Indicator */}
-                            <div className="mb-10 grid grid-cols-2 sm:grid-cols-5 gap-3">
-                                {STEPS.map((s) => {
-                                    const active = step === s.id;
-                                    const completed = step > s.id;
-                                    return (
-                                        <button
-                                            key={s.id}
-                                            type="button"
-                                            onClick={() => {
-                                                if (s.id <= step) dispatch(setStep(s.id));
+                            {/* Horizontal Timeline Stepper */}
+                            <div className="mb-10 px-1 sm:px-6">
+                                <div className="relative">
+                                    {/* Garis Timeline Penghubung Horizontal */}
+                                    <div
+                                        aria-hidden="true"
+                                        className="absolute top-5 left-[10%] right-[10%] h-0.5 bg-slate-200"
+                                    >
+                                        <div
+                                            className="h-full bg-green-700 transition-all duration-300"
+                                            style={{
+                                                width: `${((step - 1) / (STEPS.length - 1)) * 100}%`,
                                             }}
-                                            className={`p-4 rounded-lg border text-left transition-all ${
-                                                active
-                                                    ? 'bg-green-900 text-white border-green-900 shadow-lg shadow-green-900/20'
-                                                    : completed
-                                                      ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
-                                                      : 'bg-white text-slate-400 border-slate-100'
-                                            }`}
-                                        >
-                                            <div className="flex items-center justify-between mb-1">
-                                                <span className="text-[10px] font-black uppercase tracking-widest">
-                                                    Step {s.id}
-                                                </span>
-                                                {completed && <CheckCircle className="w-4 h-4 text-emerald-600" />}
-                                            </div>
-                                            <p className="font-black text-sm">{s.title}</p>
-                                            <p
-                                                className={`text-[11px] truncate ${
-                                                    active ? 'text-green-100' : 'text-slate-400'
-                                                }`}
-                                            >
-                                                {s.subtitle}
-                                            </p>
-                                        </button>
-                                    );
-                                })}
+                                        />
+                                    </div>
+
+                                    <ol className="relative grid grid-cols-5 gap-1.5 sm:gap-3">
+                                        {STEPS.map((s) => {
+                                            const active = step === s.id;
+                                            const completed = step > s.id;
+                                            const clickable = s.id <= step;
+                                            return (
+                                                <li key={s.id} className="flex flex-col items-center text-center">
+                                                    <button
+                                                        type="button"
+                                                        disabled={!clickable}
+                                                        onClick={() => {
+                                                            if (clickable) dispatch(setStep(s.id));
+                                                        }}
+                                                        className={`flex flex-col items-center focus:outline-none ${
+                                                            clickable
+                                                                ? 'cursor-pointer'
+                                                                : 'cursor-not-allowed'
+                                                        }`}
+                                                    >
+                                                        <span
+                                                            className={`size-10 rounded-full flex items-center justify-center text-xs sm:text-sm font-extrabold border-2 transition-all bg-white ${
+                                                                completed
+                                                                    ? '!bg-green-700 border-green-700 text-white shadow-sm'
+                                                                    : active
+                                                                      ? 'border-green-800 text-green-900 ring-4 ring-green-100 shadow-sm'
+                                                                      : 'border-slate-300 text-slate-400'
+                                                            }`}
+                                                        >
+                                                            {completed ? (
+                                                                <Check className="w-4 h-4 sm:w-5 sm:h-5" />
+                                                            ) : (
+                                                                s.id
+                                                            )}
+                                                        </span>
+                                                        <span
+                                                            className={`mt-2.5 text-[11px] sm:text-xs font-extrabold tracking-tight ${
+                                                                active
+                                                                    ? 'text-green-950'
+                                                                    : completed
+                                                                      ? 'text-green-700'
+                                                                      : 'text-slate-400'
+                                                            }`}
+                                                        >
+                                                            {s.title}
+                                                        </span>
+                                                        <span className="hidden md:block text-[11px] text-slate-500 mt-0.5 max-w-[130px] leading-tight">
+                                                            {s.subtitle}
+                                                        </span>
+                                                    </button>
+                                                </li>
+                                            );
+                                        })}
+                                    </ol>
+                                </div>
                             </div>
 
                             {!activeWave ? (
