@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { router, useForm } from '@inertiajs/react';
 import { toast } from 'react-toastify';
-import { Edit3, Plus, Trash2, X } from 'lucide-react';
+import { BookOpen, Edit3, Plus, Trash2, X } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import DataTable from '../../../components/DataTable';
 import ConfirmModal from '../../../components/ConfirmModal';
@@ -141,7 +141,12 @@ export default function Index({ jurusans = [] }) {
     );
 
     return (
-        <AdminLayout title="Manajemen Jurusan" breadcrumbs={[{ label: 'Jurusan' }]}>
+        <AdminLayout
+            title="Manajemen Jurusan"
+            subtitle="Atur program kompetensi keahlian yang dibuka pada penerimaan peserta didik baru"
+            headerIcon={BookOpen}
+            breadcrumbs={[{ label: 'Jurusan' }]}
+        >
             <DataTable
                 title="Daftar Kompetensi Keahlian (Jurusan)"
                 subtitle="Kelola kompetensi keahlian yang tersedia untuk pendaftaran PPDB"

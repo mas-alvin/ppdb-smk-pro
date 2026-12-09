@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { router, useForm } from '@inertiajs/react';
 import { toast } from 'react-toastify';
-import { CalendarRange, Plus, X } from 'lucide-react';
+import { CalendarRange, GitBranch, Plus, X } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import { FormInput, FormTextarea } from '../../../components/FormFields';
 
@@ -62,26 +62,22 @@ export default function Index({ stages = [] }) {
     };
 
     return (
-        <AdminLayout title="Manajemen Kelulusan" breadcrumbs={[{ label: 'Kelulusan' }]}>
-            <div className="space-y-8">
-                <div className="flex flex-wrap items-center justify-between gap-6">
-                    <div>
-                        <h2 className="text-2xl font-black text-green-950 uppercase tracking-tight">
-                            Seleksi &amp; Manajemen Kelulusan
-                        </h2>
-                        <p className="text-sm text-slate-500 mt-1 max-w-2xl">
-                            Atur tahapan seleksi dan tentukan status kelulusan akhir untuk setiap calon pendaftar di pipeline PPDB.
-                        </p>
-                    </div>
-                    <button
-                        type="button"
-                        onClick={openAdd}
-                        className="px-4 py-2 bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider rounded-sm hover:bg-emerald-900 transition-all flex items-center gap-2"
-                    >
-                        <Plus className="w-4 h-4" /> TAMBAH ALUR
-                    </button>
-                </div>
-
+        <AdminLayout
+            title="Pipeline Seleksi"
+            subtitle="Atur tahapan seleksi dan tentukan status kelulusan akhir untuk setiap calon pendaftar di pipeline PPDB"
+            headerIcon={GitBranch}
+            breadcrumbs={[{ label: 'Kelulusan' }]}
+            headerActions={
+                <button
+                    type="button"
+                    onClick={openAdd}
+                    className="px-4 py-2 bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider rounded-sm hover:bg-emerald-900 transition-all flex items-center gap-2"
+                >
+                    <Plus className="w-4 h-4" /> TAMBAH ALUR
+                </button>
+            }
+        >
+            <div className="space-y-6">
                 <div className="bg-white rounded-sm border border-slate-200/90 shadow-xs overflow-hidden">
                     <div className="px-6 py-4 border-b border-slate-50 bg-slate-50/50">
                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">

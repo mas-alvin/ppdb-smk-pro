@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Activity } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import DataTable from '../../../components/DataTable';
 import {
@@ -64,7 +65,12 @@ export default function Index({ activities = [] }) {
     );
 
     return (
-        <AdminLayout title="Riwayat Sistem" breadcrumbs={[{ label: 'Riwayat' }]}>
+        <AdminLayout
+            title="Riwayat Sistem"
+            subtitle="Pantau catatan log aktivitas administrator, sistem, dan verifikasi data PPDB"
+            headerIcon={Activity}
+            breadcrumbs={[{ label: 'Riwayat' }]}
+        >
             <DataTable
                 title="Audit & Riwayat Aktivitas"
                 subtitle="Pantau jejak audit dan rekaman aktivitas sistem PPDB"

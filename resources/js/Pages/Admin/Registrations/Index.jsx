@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link } from '@inertiajs/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { CheckSquare, Eye, FileText, User } from 'lucide-react';
+import { CheckSquare, ClipboardList, Eye, FileText, User } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import DataTable from '../../../components/DataTable';
 import {
@@ -133,7 +133,12 @@ export default function Index({ registrations = [] }) {
     );
 
     return (
-        <AdminLayout title="Data Pendaftar Siswa" breadcrumbs={[{ label: 'Pendaftaran' }]}>
+        <AdminLayout
+            title="Data Pendaftar Siswa"
+            subtitle="Kelola data calon peserta didik baru dan pantau status verifikasi pendaftaran"
+            headerIcon={ClipboardList}
+            breadcrumbs={[{ label: 'Pendaftaran' }]}
+        >
             <DataTable
                 title="Daftar Calon Siswa"
                 subtitle="Klik ikon mata pada baris untuk membuka rincian biodata & berkas pendaftar"

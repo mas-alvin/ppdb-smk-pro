@@ -33,23 +33,18 @@ export default function Form({ jurusan = null }) {
     return (
         <AdminLayout
             title={isEdit ? 'Edit Jurusan' : 'Tambah Jurusan'}
+            subtitle={
+                isEdit
+                    ? `Perbarui informasi kompetensi keahlian: ${jurusan.nama_jurusan}`
+                    : 'Masukkan informasi kompetensi keahlian baru untuk PPDB'
+            }
+            headerIcon={BookOpen}
             breadcrumbs={[
                 { label: 'Jurusan', url: '/admin/jurusan' },
                 { label: isEdit ? 'Edit' : 'Tambah' },
             ]}
         >
             <div className="max-w-2xl">
-                <div className="mb-8">
-                    <h2 className="text-2xl font-black text-green-950">
-                        {isEdit ? 'Edit Jurusan' : 'Tambah Jurusan Baru'}
-                    </h2>
-                    <p className="text-slate-500 text-sm">
-                        {isEdit
-                            ? `Perbarui informasi kompetensi keahlian: ${jurusan.nama_jurusan}`
-                            : 'Masukkan informasi kompetensi keahlian baru.'}
-                    </p>
-                </div>
-
                 <div className="bg-white rounded-sm border border-slate-200/90 shadow-xs p-8">
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

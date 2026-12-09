@@ -335,40 +335,30 @@ export default function Dashboard(initialProps) {
     };
 
     return (
-        <AdminLayout title="Dashboard" breadcrumbs={[{ label: 'Dashboard' }]}>
+        <AdminLayout
+            title="Dashboard"
+            subtitle="Ringkasan pendaftaran, verifikasi berkas, dan aktivitas PPDB SMK Al-Mujtama'"
+            headerIcon={TrendingUp}
+            breadcrumbs={[{ label: 'Dashboard' }]}
+            headerActions={
+                <>
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-xs">
+                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                        <span>T.A.: {appSettings?.academic_year || '2026/2027'}</span>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={handleRefresh}
+                        disabled={isFetching}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-emerald-600 hover:text-emerald-700 transition-all shadow-xs disabled:opacity-60"
+                    >
+                        <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
+                        <span>{isFetching ? 'Memuat...' : 'Refresh'}</span>
+                    </button>
+                </>
+            }
+        >
             <div className="space-y-6">
-                {/* Header Row */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
-                        <div className="size-10 rounded-sm bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-600 shrink-0">
-                            <TrendingUp className="w-5 h-5" />
-                        </div>
-                        <div>
-                            <h2 className="text-xl font-extrabold text-slate-900 leading-tight">
-                                Dashboard
-                            </h2>
-                            <p className="text-xs text-slate-500 mt-0.5">
-                                Ringkasan pendaftaran, verifikasi berkas, dan aktivitas PPDB SMK Al-Mujtama'
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-xs">
-                            <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                            <span>T.A.: {appSettings?.academic_year || '2026/2027'}</span>
-                        </div>
-                        <button
-                            type="button"
-                            onClick={handleRefresh}
-                            disabled={isFetching}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-emerald-600 hover:text-emerald-700 transition-all shadow-xs disabled:opacity-60"
-                        >
-                            <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
-                            <span>{isFetching ? 'Memuat...' : 'Refresh'}</span>
-                        </button>
-                    </div>
-                </div>
 
                 {/* Komponen Statistik (rounded-sm, border-left lurus tidak ikut rounded) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">

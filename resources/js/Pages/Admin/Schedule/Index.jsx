@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { router, useForm } from '@inertiajs/react';
 import { toast } from 'react-toastify';
-import { Edit3, Plus, Trash2, X } from 'lucide-react';
+import { CalendarRange, Edit3, Plus, Trash2, X } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import DataTable from '../../../components/DataTable';
 import ConfirmModal from '../../../components/ConfirmModal';
@@ -186,7 +186,12 @@ export default function Index({ waves = [] }) {
     );
 
     return (
-        <AdminLayout title="Jadwal Gelombang" breadcrumbs={[{ label: 'Jadwal' }]}>
+        <AdminLayout
+            title="Jadwal Gelombang"
+            subtitle="Kelola jadwal pembukaan gelombang, tanggal seleksi, dan kuota peserta didik"
+            headerIcon={CalendarRange}
+            breadcrumbs={[{ label: 'Jadwal' }]}
+        >
             <DataTable
                 title="Manajemen Gelombang & Jadwal"
                 subtitle="Atur pembukaan gelombang pendaftaran, tentukan batas waktu, dan kelola kuota"

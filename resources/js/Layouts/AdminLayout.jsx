@@ -8,9 +8,11 @@ import {
     BellOff,
     ChevronDown,
     ChevronRight,
+    ExternalLink,
     FileCheck2,
     GitBranch,
     Home,
+    LayoutDashboard,
     LogOut,
     Menu,
     Settings,
@@ -25,7 +27,15 @@ import LucideNavIcon from '../components/LucideNavIcon';
 import FlashToastListener from '../components/FlashToastListener';
 import ConfirmModal from '../components/ConfirmModal';
 
-export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], children }) {
+export default function AdminLayout({
+    title = 'Dashboard',
+    subtitle = '',
+    headerIcon: HeaderIcon = null,
+    headerActions = null,
+    hidePageHeader = false,
+    breadcrumbs = [],
+    children,
+}) {
     const { auth, adminNavigation = [], adminNotifications } = usePage().props;
     const user = auth?.user;
     const dispatch = useDispatch();
@@ -76,20 +86,24 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                     sidebarOpen ? 'translate-x-0' : '-translate-x-full'
                 } ${sidebarCollapsed ? 'md:w-20' : 'w-64'}`}
             >
-                {/* Brand Header */}
-                <div className="flex items-center gap-3 h-16 px-4 bg-[#053b22] border-b border-white/10 shrink-0 overflow-hidden">
+                {/* Brand Header -> Link ke Landing Page */}
+                <Link
+                    href="/"
+                    title="Ke Halaman Depan PPDB (Tetap Login)"
+                    className="group flex items-center gap-3 h-16 px-4 bg-[#053b22] hover:bg-[#04311b] border-b border-white/10 shrink-0 overflow-hidden transition-colors"
+                >
                     <img src="/logo-amt.webp" alt="Logo" className="size-9 shrink-0 object-contain" />
                     {!sidebarCollapsed && (
-                        <div className="flex flex-col min-w-0">
-                            <span className="text-xs font-extrabold tracking-wide text-white uppercase truncate">
+                        <div className="flex flex-col min-w-0 flex-1">
+                            <span className="text-xs font-extrabold tracking-wide text-white group-hover:text-[#d9f99d] uppercase truncate transition-colors">
                                 PPDB AL-MUJTAMA'
                             </span>
-                            <span className="text-[9px] font-semibold tracking-wider text-emerald-300/80 uppercase truncate">
-                                SISTEM PENERIMAAN SISWA BARU
+                            <span className="text-[9px] font-semibold tracking-wider text-emerald-300/80 uppercase truncate flex items-center gap-1">
+                                HALAMAN DEPAN <ExternalLink className="w-2.5 h-2.5 inline shrink-0" />
                             </span>
                         </div>
                     )}
-                </div>
+                </Link>
 
                 {/* Navigation */}
                 <nav className="flex-1 py-5 space-y-6 overflow-y-auto">
@@ -378,6 +392,14 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                     </div>
                                     <div className="py-1">
                                         <Link
+                                            href="/"
+                                            onClick={() => setAvatarOpen(false)}
+                                            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
+                                        >
+                                            <ExternalLink className="w-4 h-4" />
+                                            Lihat Halaman Depan
+                                        </Link>
+                                        <Link
                                             href="/admin/settings"
                                             onClick={() => setAvatarOpen(false)}
                                             className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
@@ -407,6 +429,34 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
 
                 {/* Main Scrollable Content */}
                 <main className="flex-1 overflow-y-auto bg-[#f4f7f6] p-4 sm:p-6">
+                    {!hidePageHeader && (
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                            <div className="flex items-center gap-3.5 min-w-0">
+                                <div className="size-10 rounded-sm bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-600 shrink-0">
+                                    {HeaderIcon ? (
+                                        <HeaderIcon className="w-5 h-5" />
+                                    ) : (
+                                        <LayoutDashboard className="w-5 h-5" />
+                                    )}
+                                </div>
+                                <div className="min-w-0">
+                                    <h2 className="text-xl font-extrabold text-slate-900 leading-tight truncate">
+                                        {title}
+                                    </h2>
+                                    {subtitle && (
+                                        <p className="text-xs text-slate-500 mt-0.5 truncate">
+                                            {subtitle}
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                            {headerActions && (
+                                <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                                    {headerActions}
+                                </div>
+                            )}
+                        </div>
+                    )}
                     {children}
                 </main>
             </div>

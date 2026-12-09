@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link, router } from '@inertiajs/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Check, ExternalLink, FileText, X } from 'lucide-react';
+import { Check, ExternalLink, FileCheck2, FileText, X } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import DataTable from '../../../components/DataTable';
 import {
@@ -134,7 +134,12 @@ export default function Index({ documents = [] }) {
     );
 
     return (
-        <AdminLayout title="Verifikasi Berkas" breadcrumbs={[{ label: 'Verifikasi' }]}>
+        <AdminLayout
+            title="Verifikasi Berkas"
+            subtitle="Periksa, setujui, atau tolak keabsahan dokumen persyaratan calon peserta didik"
+            headerIcon={FileCheck2}
+            breadcrumbs={[{ label: 'Verifikasi' }]}
+        >
             <DataTable
                 title="Verifikasi Berkas Calon Siswa"
                 subtitle="Periksa dan validasi keabsahan dokumen persyaratan yang diunggah pendaftar"

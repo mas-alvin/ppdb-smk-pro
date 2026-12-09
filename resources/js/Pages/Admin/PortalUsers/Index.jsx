@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { router } from '@inertiajs/react';
-import { KeyRound, Trash2, User } from 'lucide-react';
+import { KeyRound, Trash2, User, Users } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import DataTable from '../../../components/DataTable';
 import ConfirmModal from '../../../components/ConfirmModal';
@@ -93,7 +93,12 @@ export default function Index({ users = [] }) {
     );
 
     return (
-        <AdminLayout title="Akun Siswa" breadcrumbs={[{ label: 'Akun Siswa' }]}>
+        <AdminLayout
+            title="Akun Siswa"
+            subtitle="Kelola akun login, reset kata sandi, dan akses portal calon peserta didik"
+            headerIcon={Users}
+            breadcrumbs={[{ label: 'Akun Siswa' }]}
+        >
             <DataTable
                 title="Manajemen Akun Siswa"
                 subtitle="Kelola data login dan informasi autentikasi untuk seluruh calon siswa pendaftar"

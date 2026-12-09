@@ -198,7 +198,12 @@ export default function Index({ announcements = [] }) {
     );
 
     return (
-        <AdminLayout title="Informasi & Pengumuman" breadcrumbs={[{ label: 'Informasi' }]}>
+        <AdminLayout
+            title="Informasi & Pengumuman"
+            subtitle="Kelola berita, informasi resmi, dan lampiran dokumen pengumuman PPDB"
+            headerIcon={Megaphone}
+            breadcrumbs={[{ label: 'Informasi' }]}
+        >
             <DataTable
                 title="Manajemen Informasi & Pengumuman"
                 subtitle="Kelola konten berita dan pengumuman resmi yang tampil di portal siswa"

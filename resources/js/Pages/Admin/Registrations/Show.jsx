@@ -9,6 +9,7 @@ import {
     ExternalLink,
     RefreshCw,
     School,
+    UserCheck,
     X,
     XCircle,
 } from 'lucide-react';
@@ -63,6 +64,8 @@ export default function Show({ registration, documentTypes = {} }) {
     return (
         <AdminLayout
             title="Detail Pendaftar"
+            subtitle={`Rincian biodata dan verifikasi berkas untuk ${registration.nama_lengkap}`}
+            headerIcon={UserCheck}
             breadcrumbs={[
                 { label: 'Pendaftaran', url: '/admin/registrations' },
                 { label: 'Detail Siswa' },

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { router, useForm } from '@inertiajs/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
-import { CheckCircle, ExternalLink, FileCheck, FileUp, Trash2 } from 'lucide-react';
+import { CheckCircle, ExternalLink, FileCheck, FileUp, Settings, Trash2 } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import ConfirmModal from '../../../components/ConfirmModal';
 import { FormInput, FormSelect, FormTextarea } from '../../../components/FormFields';
@@ -69,16 +69,12 @@ export default function Index({ settings = {} }) {
     };
 
     return (
-        <AdminLayout title="Konfigurasi Sistem" breadcrumbs={[{ label: 'Pengaturan' }]}>
-            <div className="mb-8">
-                <h2 className="text-2xl font-black text-green-950 uppercase tracking-tight">
-                    Konfigurasi Sistem PPDB
-                </h2>
-                <p className="text-sm text-slate-500 mt-1 max-w-2xl">
-                    Atur identitas lembaga, brosur pendaftaran, parameter dokumen, kanal notifikasi, dan kebijakan keamanan aplikasi secara terpusat.
-                </p>
-            </div>
-
+        <AdminLayout
+            title="Konfigurasi Sistem PPDB"
+            subtitle="Atur identitas lembaga, brosur pendaftaran, parameter dokumen, kanal notifikasi, dan kebijakan keamanan aplikasi"
+            headerIcon={Settings}
+            breadcrumbs={[{ label: 'Pengaturan' }]}
+        >
             <div className="bg-white rounded-sm border border-slate-200/90 shadow-xs overflow-hidden">
                 <div className="border-b border-slate-100 flex overflow-x-auto bg-slate-50/50">
                     {TABS.map((t) => (

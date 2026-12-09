@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import { toast } from 'react-toastify';
-import { FileText } from 'lucide-react';
+import { BarChart2, FileText } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import StatCard from '../../../components/StatCard';
 import DataTable from '../../../components/DataTable';
@@ -121,50 +121,47 @@ export default function Index(initialProps) {
     );
 
     return (
-        <AdminLayout title="Analitik & Laporan" breadcrumbs={[{ label: 'Analitik' }]}>
-            <div className="space-y-6">
-                <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <AdminLayout
+            title="Analitik & Laporan"
+            subtitle="Pantau statistik pendaftaran dan ekspor laporan berdasarkan rentang tanggal"
+            headerIcon={BarChart2}
+            breadcrumbs={[{ label: 'Analitik' }]}
+            headerActions={
+                <div className="flex flex-wrap items-end gap-2.5">
                     <div>
-                        <h2 className="text-xl font-extrabold text-slate-900">
-                            Analitik &amp; Laporan PPDB
-                        </h2>
-                        <p className="text-xs text-slate-500 mt-0.5 max-w-xl">
-                            Pantau statistik pendaftaran dan ekspor laporan berdasarkan rentang tanggal.
-                        </p>
+                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                            Dari Tanggal
+                        </label>
+                        <input
+                            type="date"
+                            value={from}
+                            onChange={(e) => setFrom(e.target.value)}
+                            className="text-xs border border-slate-200 rounded-sm px-3 py-1.5 focus:border-emerald-600 bg-white"
+                        />
                     </div>
-                    <div className="flex flex-wrap items-end gap-2.5">
-                        <div>
-                            <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                                Dari Tanggal
-                            </label>
-                            <input
-                                type="date"
-                                value={from}
-                                onChange={(e) => setFrom(e.target.value)}
-                                className="text-xs border border-slate-200 rounded-sm px-3 py-1.5 focus:border-emerald-600 bg-white"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                                Sampai Tanggal
-                            </label>
-                            <input
-                                type="date"
-                                value={to}
-                                onChange={(e) => setTo(e.target.value)}
-                                className="text-xs border border-slate-200 rounded-sm px-3 py-1.5 focus:border-emerald-600 bg-white"
-                            />
-                        </div>
-                        <button
-                            type="button"
-                            onClick={handleApplyFilter}
-                            disabled={isFetching}
-                            className="px-4 py-1.5 rounded-sm bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold transition-colors h-[30px] disabled:opacity-60"
-                        >
-                            {isFetching ? 'Memuat...' : 'Filter'}
-                        </button>
+                    <div>
+                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                            Sampai Tanggal
+                        </label>
+                        <input
+                            type="date"
+                            value={to}
+                            onChange={(e) => setTo(e.target.value)}
+                            className="text-xs border border-slate-200 rounded-sm px-3 py-1.5 focus:border-emerald-600 bg-white"
+                        />
                     </div>
+                    <button
+                        type="button"
+                        onClick={handleApplyFilter}
+                        disabled={isFetching}
+                        className="px-4 py-1.5 rounded-sm bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold transition-colors h-[30px] disabled:opacity-60"
+                    >
+                        {isFetching ? 'Memuat...' : 'Filter'}
+                    </button>
                 </div>
+            }
+        >
+            <div className="space-y-6">
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {kpis.map((kpi, idx) => {
