@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { useDispatch, useSelector } from 'react-redux';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import {
@@ -15,15 +14,14 @@ import {
     Laptop,
     Mail,
     MapPin,
-    Menu,
     Phone,
     PlaySquare,
     Users,
     X,
     XCircle,
 } from 'lucide-react';
-import { setLandingMobileMenuOpen } from '../store/slices/uiSlice';
 import FlashToastListener from '../components/FlashToastListener';
+import PublicNavbar from '../components/PublicNavbar';
 
 const DEFAULT_JURUSAN = [
     'Pengembangan Perangkat Lunak & Gim (PPLG)',
@@ -48,9 +46,7 @@ const FEATURED_MAJORS = [
 ];
 
 export default function Welcome({ jurusans = [], activeWave = null }) {
-    const { auth, appSettings, currentYear } = usePage().props;
-    const dispatch = useDispatch();
-    const mobileMenuOpen = useSelector((state) => state.ui.landingMobileMenuOpen);
+    const { appSettings, currentYear } = usePage().props;
 
     const [statusQuery, setStatusQuery] = useState('');
     const [checking, setChecking] = useState(false);
@@ -88,145 +84,12 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
         }
     };
 
-    const authHref = auth?.user
-        ? auth.user.role === 'admin'
-            ? '/admin/dashboard'
-            : '/dashboard'
-        : '/login';
-
     return (
         <div className="font-[family-name:var(--font-landing)] min-h-screen bg-white text-slate-800">
             <Head title="PPDB SMK Al-Mujtama' | Penerimaan Peserta Didik Baru" />
             <FlashToastListener />
 
-            {/* NAVBAR PUTIH */}
-            <header className="w-full sticky top-0 z-50 bg-white/95 backdrop-blur-md text-slate-800 border-b border-slate-200 shadow-sm">
-                <div className="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-                    <Link href="/" className="flex items-center gap-2.5">
-                        <div className="w-10 h-10 rounded-full bg-green-50 border border-green-200 flex items-center justify-center overflow-hidden p-1">
-                            <img
-                                src="/logo-amt.webp"
-                                alt="Logo SMK Al-Mujtama'"
-                                className="w-full h-full object-contain"
-                            />
-                        </div>
-                        <div className="leading-tight">
-                            <p className="font-extrabold text-lg text-green-950">SMK Al-Mujtama'</p>
-                            <p className="text-xs text-slate-500 font-medium">
-                                Penerimaan Peserta Didik Baru
-                            </p>
-                        </div>
-                    </Link>
-
-                    <nav className="hidden lg:flex items-center gap-5 text-sm font-bold text-slate-700">
-                        <a href="#beranda" className="hover:text-green-700 transition">
-                            BERANDA
-                        </a>
-                        <a href="#keunggulan" className="hover:text-green-700 transition">
-                            KEUNGGULAN
-                        </a>
-                        <a href="#jurusan" className="hover:text-green-700 transition">
-                            JURUSAN
-                        </a>
-                        <a href="#jalur" className="hover:text-green-700 transition">
-                            JALUR
-                        </a>
-                        <a href="#alur" className="hover:text-green-700 transition">
-                            ALUR
-                        </a>
-                        <a href="#kontak" className="hover:text-green-700 transition">
-                            KONTAK
-                        </a>
-                        <Link href="/informasi" className="hover:text-green-700 transition">
-                            INFORMASI
-                        </Link>
-                        <Link href="/brosur" className="hover:text-green-700 transition">
-                            BROSUR
-                        </Link>
-                        <Link
-                            href="/register"
-                            className="bg-green-800 hover:bg-green-900 text-white px-4 py-1.5 rounded font-extrabold transition shadow-sm"
-                        >
-                            DAFTAR
-                        </Link>
-                        <Link
-                            href={authHref}
-                            className="border border-green-800 text-green-900 rounded px-3.5 py-1.5 hover:bg-green-800 hover:text-white transition"
-                        >
-                            {auth?.user ? 'Dashboard' : 'Log In'}
-                        </Link>
-                    </nav>
-
-                    <button
-                        type="button"
-                        onClick={() => dispatch(setLandingMobileMenuOpen(!mobileMenuOpen))}
-                        className="lg:hidden p-2 rounded border border-slate-200 text-slate-700 hover:bg-slate-100"
-                        aria-label="Toggle Menu"
-                    >
-                        {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                    </button>
-                </div>
-
-                {/* Mobile Dropdown Nav */}
-                {mobileMenuOpen && (
-                    <div className="lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-3 text-sm font-bold text-slate-700 shadow-lg">
-                        {[
-                            ['#beranda', 'BERANDA'],
-                            ['#keunggulan', 'KEUNGGULAN'],
-                            ['#jurusan', 'JURUSAN'],
-                            ['#jalur', 'JALUR'],
-                            ['#alur', 'ALUR'],
-                            ['#kontak', 'KONTAK'],
-                        ].map(([href, label]) => (
-                            <a
-                                key={href}
-                                href={href}
-                                onClick={() => dispatch(setLandingMobileMenuOpen(false))}
-                                className="block py-1 hover:text-green-700"
-                            >
-                                {label}
-                            </a>
-                        ))}
-                        <Link
-                            href="/profile"
-                            onClick={() => dispatch(setLandingMobileMenuOpen(false))}
-                            className="block py-1 hover:text-green-700"
-                        >
-                            PROFIL SEKOLAH
-                        </Link>
-                        <Link
-                            href="/informasi"
-                            onClick={() => dispatch(setLandingMobileMenuOpen(false))}
-                            className="block py-1 hover:text-green-700"
-                        >
-                            INFORMASI
-                        </Link>
-                        <Link
-                            href="/brosur"
-                            onClick={() => dispatch(setLandingMobileMenuOpen(false))}
-                            className="block py-1 hover:text-green-700"
-                        >
-                            BROSUR
-                        </Link>
-                        <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
-                            <Link
-                                href="/register"
-                                onClick={() => dispatch(setLandingMobileMenuOpen(false))}
-                                className="bg-green-800 text-white px-4 py-2 rounded font-extrabold"
-                            >
-                                DAFTAR
-                            </Link>
-                            <Link
-                                href={authHref}
-                                onClick={() => dispatch(setLandingMobileMenuOpen(false))}
-                                className="border border-green-800 text-green-900 rounded px-4 py-2 hover:bg-green-800 hover:text-white"
-                            >
-                                {auth?.user ? 'Dashboard' : 'Log In'}
-                            </Link>
-                        </div>
-                    </div>
-                )}
-            </header>
+            <PublicNavbar />
 
             {/* HERO + CEK STATUS + JALUR (Scrollable Green Background, TIDAK kaku/fixed) */}
             <div
