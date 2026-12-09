@@ -7,12 +7,14 @@ import {
     Bell,
     BellOff,
     ChevronDown,
+    ChevronRight,
     FileCheck2,
     GitBranch,
     Home,
     LogOut,
     Menu,
     Settings,
+    User,
     UserPlus,
 } from 'lucide-react';
 import {
@@ -56,7 +58,7 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
     ];
 
     return (
-        <div className="bg-slate-50 font-sans text-slate-900 min-h-screen flex overflow-hidden">
+        <div className="bg-[#f4f7f6] font-sans text-slate-900 min-h-screen flex overflow-hidden">
             <Head title={`${title} — Admin PPDB`} />
             <FlashToastListener />
 
@@ -68,35 +70,33 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                 />
             )}
 
-            {/* Sidebar */}
+            {/* Sidebar Dark Forest Green */}
             <aside
-                className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-emerald-800 text-white shadow-2xl transform transition-all duration-300 ease-in-out md:relative md:translate-x-0 border-r border-white/5 ${
+                className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#064428] text-white shadow-xl transform transition-all duration-300 ease-in-out md:relative md:translate-x-0 border-r border-emerald-950/30 ${
                     sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-                } ${sidebarCollapsed ? 'md:w-20' : 'w-68'}`}
+                } ${sidebarCollapsed ? 'md:w-20' : 'w-64'}`}
             >
-                <div className="flex items-center gap-4 h-20 px-6 bg-emerald-900 border-b border-yellow-500 flex-shrink-0 overflow-hidden relative">
-                    <div
-                        className="absolute inset-0 opacity-5 pointer-events-none mix-blend-overlay"
-                        style={{ backgroundColor: '#0d9488' }}
-                    />
-                    <img src="/logo-amt.webp" alt="Logo" className="size-10 shrink-0" />
+                {/* Brand Header */}
+                <div className="flex items-center gap-3 h-16 px-4 bg-[#053b22] border-b border-white/10 shrink-0 overflow-hidden">
+                    <img src="/logo-amt.webp" alt="Logo" className="size-9 shrink-0 object-contain" />
                     {!sidebarCollapsed && (
-                        <div className="flex flex-col z-10">
-                            <span className="text-sm font-black tracking-[0.2em] text-yellow-500 uppercase">
-                                ADMIN PANEL
+                        <div className="flex flex-col min-w-0">
+                            <span className="text-xs font-extrabold tracking-wide text-white uppercase truncate">
+                                PPDB AL-MUJTAMA'
                             </span>
-                            <span className="text-xs font-bold text-white/60">
-                                PPDB SMK AL-MUJTAMA'
+                            <span className="text-[9px] font-semibold tracking-wider text-emerald-300/80 uppercase truncate">
+                                SISTEM PENERIMAAN SISWA BARU
                             </span>
                         </div>
                     )}
                 </div>
 
-                <nav className="flex-1 px-4 py-8 space-y-8 overflow-y-auto">
+                {/* Navigation */}
+                <nav className="flex-1 px-3 py-5 space-y-6 overflow-y-auto">
                     {adminNavigation.map((group) => (
                         <div key={group.id}>
                             {!sidebarCollapsed && (
-                                <p className="px-4 mb-4 text-[10px] font-black text-emerald-500/70 uppercase tracking-[0.25em]">
+                                <p className="px-3 mb-2 text-[10px] font-bold text-emerald-300/50 uppercase tracking-wider">
                                     {group.section_label}
                                 </p>
                             )}
@@ -109,19 +109,23 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                             href={item.disabled ? '#' : item.url}
                                             onClick={() => dispatch(setAdminSidebarOpen(false))}
                                             title={item.label}
-                                            className={`group flex items-center gap-3 py-3 rounded-lg text-sm font-bold transition-all duration-300 ${
+                                            className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition-all duration-200 ${
                                                 active
-                                                    ? 'bg-emerald-900 text-white shadow-lg border-l-4 border-yellow-500 pl-3'
-                                                    : 'text-emerald-100/70 hover:bg-emerald-900/50 hover:text-white hover:pl-5 pl-4'
+                                                    ? 'bg-[#0e663f] text-white font-semibold shadow-sm'
+                                                    : 'text-emerald-100/75 font-medium hover:bg-white/5 hover:text-white'
                                             } ${item.disabled ? 'opacity-40 pointer-events-none' : ''}`}
                                         >
-                                            <div className="shrink-0 transition-transform duration-300 group-hover:scale-110">
-                                                <LucideNavIcon name={item.icon} className="w-5 h-5" />
+                                            <div
+                                                className={`shrink-0 ${
+                                                    active
+                                                        ? 'text-lime-300'
+                                                        : 'text-emerald-200/70 group-hover:text-white'
+                                                }`}
+                                            >
+                                                <LucideNavIcon name={item.icon} className="w-[18px] h-[18px]" />
                                             </div>
                                             {!sidebarCollapsed && (
-                                                <span className="whitespace-nowrap tracking-tight">
-                                                    {item.label}
-                                                </span>
+                                                <span className="truncate">{item.label}</span>
                                             )}
                                         </Link>
                                     );
@@ -133,8 +137,8 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                     {/* Extra Operational Modules */}
                     <div>
                         {!sidebarCollapsed && (
-                            <p className="px-4 mb-4 text-[10px] font-black text-emerald-500/70 uppercase tracking-[0.25em]">
-                                Operasional & Audit
+                            <p className="px-3 mb-2 text-[10px] font-bold text-emerald-300/50 uppercase tracking-wider">
+                                Operasional &amp; Audit
                             </p>
                         )}
                         <div className="space-y-1">
@@ -146,18 +150,22 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                         href={href}
                                         onClick={() => dispatch(setAdminSidebarOpen(false))}
                                         title={label}
-                                        className={`group flex items-center gap-3 py-3 rounded-lg text-sm font-bold transition-all duration-300 ${
+                                        className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition-all duration-200 ${
                                             active
-                                                ? 'bg-emerald-900 text-white shadow-lg border-l-4 border-yellow-500 pl-3'
-                                                : 'text-emerald-100/70 hover:bg-emerald-900/50 hover:text-white hover:pl-5 pl-4'
+                                                ? 'bg-[#0e663f] text-white font-semibold shadow-sm'
+                                                : 'text-emerald-100/75 font-medium hover:bg-white/5 hover:text-white'
                                         }`}
                                     >
-                                        <div className="shrink-0 transition-transform duration-300 group-hover:scale-110">
-                                            <Icon className="w-5 h-5" />
+                                        <div
+                                            className={`shrink-0 ${
+                                                active
+                                                    ? 'text-lime-300'
+                                                    : 'text-emerald-200/70 group-hover:text-white'
+                                            }`}
+                                        >
+                                            <Icon className="w-[18px] h-[18px]" />
                                         </div>
-                                        {!sidebarCollapsed && (
-                                            <span className="whitespace-nowrap tracking-tight">{label}</span>
-                                        )}
+                                        {!sidebarCollapsed && <span className="truncate">{label}</span>}
                                     </Link>
                                 );
                             })}
@@ -165,33 +173,29 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                     </div>
                 </nav>
 
-                <div className="p-6 border-t border-white/5 bg-emerald-900/30">
-                    <div className="flex items-center gap-4">
-                        <div className="relative shrink-0">
-                            <img
-                                className="size-10 rounded-full border-2 border-yellow-500/30"
-                                src="https://ui-avatars.com/api/?name=Admin+PPDB&background=f59e0b&color=064e3b&size=64"
-                                alt="Admin"
-                            />
-                            <div className="absolute bottom-0 right-0 size-3 bg-green-500 border-2 border-emerald-800 rounded-full" />
+                {/* Bottom User Footer */}
+                <div className="p-3 border-t border-white/10 bg-[#053b22]/70 shrink-0">
+                    <div className="flex items-center gap-2.5">
+                        <div className="size-9 rounded-full bg-white/15 flex items-center justify-center text-white shrink-0">
+                            <User className="w-4 h-4" />
                         </div>
                         {!sidebarCollapsed && (
                             <>
-                                <div className="min-w-0">
-                                    <p className="text-sm font-black text-white truncate">
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-bold text-white truncate">
                                         {user?.name || 'Administrator'}
                                     </p>
-                                    <p className="text-[10px] font-bold text-yellow-500 uppercase tracking-widest">
-                                        Main Office
+                                    <p className="text-[10px] font-medium text-emerald-300/80 truncate">
+                                        Admin PPDB
                                     </p>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setLogoutModalOpen(true)}
-                                    className="ml-auto text-emerald-400 hover:text-red-400 transition-all hover:scale-110"
+                                    className="p-1.5 text-emerald-200/70 hover:text-red-300 rounded-lg hover:bg-white/5 transition-colors"
                                     title="Keluar"
                                 >
-                                    <LogOut className="w-5 h-5" />
+                                    <LogOut className="w-4 h-4" />
                                 </button>
                             </>
                         )}
@@ -201,27 +205,61 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
 
             {/* Content Area */}
             <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-                {/* Navbar */}
-                <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-6 z-30 flex-shrink-0">
-                    <div className="flex items-center gap-3">
+                {/* Clean White Top Navbar */}
+                <header className="h-16 bg-white border-b border-slate-200/80 flex items-center justify-between px-4 md:px-6 z-30 shrink-0">
+                    <div className="flex items-center gap-3 min-w-0">
                         <button
                             type="button"
                             onClick={handleToggleSidebar}
-                            className="p-2 rounded-lg text-gray-500 hover:text-emerald-600 hover:bg-emerald-50 transition-all focus:outline-none"
+                            className="p-2 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors focus:outline-none shrink-0"
+                            aria-label="Toggle Sidebar"
                         >
-                            <Menu className="w-6 h-6" />
+                            <Menu className="w-5 h-5" />
                         </button>
-                        <div className="ml-1">
-                            <h1 className="text-base md:text-lg font-bold text-gray-800 leading-tight">
-                                {title}
-                            </h1>
-                            <p className="hidden sm:block text-[11px] text-emerald-600 font-medium uppercase tracking-wider">
-                                PPDB · Panel kontrol
-                            </p>
-                        </div>
+
+                        {/* Inline Breadcrumbs like screenshot */}
+                        <nav className="flex items-center gap-1.5 text-xs sm:text-sm min-w-0 truncate">
+                            <Link
+                                href="/admin/dashboard"
+                                className="inline-flex items-center gap-1.5 text-slate-500 hover:text-emerald-700 font-medium shrink-0"
+                            >
+                                <Home className="w-4 h-4 text-slate-400" />
+                                <span className="hidden sm:inline">Beranda</span>
+                            </Link>
+                            {breadcrumbs?.length > 0 ? (
+                                breadcrumbs.map((b, idx) => (
+                                    <React.Fragment key={idx}>
+                                        <ChevronRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                                        {b.url ? (
+                                            <Link
+                                                href={b.url}
+                                                className="text-slate-500 hover:text-emerald-700 font-medium truncate"
+                                            >
+                                                {b.label}
+                                            </Link>
+                                        ) : (
+                                            <span className="font-bold text-slate-800 truncate">
+                                                {b.label}
+                                            </span>
+                                        )}
+                                    </React.Fragment>
+                                ))
+                            ) : (
+                                <>
+                                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                                    <span className="font-bold text-slate-800 truncate">{title}</span>
+                                </>
+                            )}
+                        </nav>
                     </div>
 
-                    <div className="flex items-center gap-2 md:gap-4">
+                    <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                        {/* Status Pill */}
+                        <div className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                            <span className="size-2 rounded-full bg-emerald-500" />
+                            <span>Portal Aktif</span>
+                        </div>
+
                         {/* Bell Notifications */}
                         <div className="relative">
                             <button
@@ -230,18 +268,19 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                     setNotifOpen(!notifOpen);
                                     setAvatarOpen(false);
                                 }}
-                                className="relative p-2 rounded-lg text-gray-500 hover:text-emerald-600 hover:bg-emerald-50 transition-colors focus:outline-none"
+                                className="relative p-2 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors focus:outline-none"
+                                aria-label="Notifikasi"
                             >
                                 <Bell className="w-5 h-5" />
                                 {adminNotifications?.pending_count > 0 && (
-                                    <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white" />
+                                    <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white" />
                                 )}
                             </button>
 
                             {notifOpen && (
-                                <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-100 py-1 z-50">
-                                    <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between">
-                                        <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+                                <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200/80 py-1 z-50">
+                                    <div className="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
+                                        <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                                             Notifikasi
                                         </span>
                                         {adminNotifications?.pending_count > 0 && (
@@ -257,36 +296,36 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                                     key={n.id}
                                                     href={n.url}
                                                     onClick={() => setNotifOpen(false)}
-                                                    className="flex gap-3 px-4 py-3 hover:bg-slate-50 border-b border-gray-50 last:border-0 transition-colors"
+                                                    className="flex gap-3 px-4 py-3 hover:bg-slate-50 border-b border-slate-50 last:border-0 transition-colors"
                                                 >
                                                     <div className="shrink-0 size-8 bg-amber-50 rounded-lg flex items-center justify-center text-amber-600">
                                                         <UserPlus className="w-4 h-4" />
                                                     </div>
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="text-xs font-bold text-gray-800 truncate uppercase">
+                                                        <p className="text-xs font-bold text-slate-800 truncate">
                                                             Pendaftar Baru
                                                         </p>
-                                                        <p className="text-[11px] text-gray-500 truncate mt-0.5">
+                                                        <p className="text-[11px] text-slate-500 truncate mt-0.5">
                                                             {n.nama_lengkap}
                                                         </p>
-                                                        <span className="text-[9px] font-semibold text-emerald-600 block mt-1 uppercase">
+                                                        <span className="text-[10px] font-semibold text-emerald-600 block mt-1">
                                                             {n.created_at_human}
                                                         </span>
                                                     </div>
                                                 </Link>
                                             ))
                                         ) : (
-                                            <div className="px-4 py-6 text-center text-gray-400">
+                                            <div className="px-4 py-6 text-center text-slate-400">
                                                 <BellOff className="w-6 h-6 mx-auto mb-1" />
                                                 <p className="text-xs font-medium">Tidak ada notifikasi baru</p>
                                             </div>
                                         )}
                                     </div>
-                                    <div className="px-4 py-2 border-t border-gray-100 bg-slate-50 text-center">
+                                    <div className="px-4 py-2 border-t border-slate-100 bg-slate-50 text-center">
                                         <Link
                                             href="/admin/registrations"
                                             onClick={() => setNotifOpen(false)}
-                                            className="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 transition-colors uppercase tracking-wider"
+                                            className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 uppercase tracking-wider"
                                         >
                                             Lihat Semua Pendaftaran
                                         </Link>
@@ -295,7 +334,7 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                             )}
                         </div>
 
-                        <div className="h-8 w-px bg-gray-200 mx-1 hidden md:block" />
+                        <div className="h-6 w-px bg-slate-200 hidden sm:block" />
 
                         {/* Avatar Dropdown */}
                         <div className="relative">
@@ -305,35 +344,35 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                     setAvatarOpen(!avatarOpen);
                                     setNotifOpen(false);
                                 }}
-                                className="flex items-center gap-2 pl-1 cursor-pointer group select-none"
+                                className="flex items-center gap-2.5 pl-1 cursor-pointer group select-none text-left"
                             >
-                                <img
-                                    className="w-9 h-9 rounded-lg border-2 border-transparent group-hover:border-emerald-500 transition-all shadow-sm"
-                                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                        user?.name || 'Admin'
-                                    )}&background=d1fae5&color=065f46&size=64`}
-                                    alt="Avatar"
-                                />
-                                <div className="hidden md:flex items-center gap-1 pr-1">
-                                    <span className="text-sm font-bold text-gray-700 group-hover:text-emerald-700">
-                                        {user?.name}
-                                    </span>
-                                    <ChevronDown
-                                        className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${
-                                            avatarOpen ? 'rotate-180' : ''
-                                        }`}
-                                    />
+                                <div className="size-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 shrink-0">
+                                    <User className="w-4 h-4" />
                                 </div>
+                                <div className="hidden md:block leading-tight">
+                                    <p className="text-xs font-bold text-slate-800 group-hover:text-emerald-700">
+                                        {user?.name || 'Administrator'}
+                                    </p>
+                                    <p className="text-[10px] font-semibold text-emerald-600 flex items-center gap-1">
+                                        <span className="size-1.5 rounded-full bg-emerald-500 inline-block" />
+                                        ADMIN LEMBAGA
+                                    </p>
+                                </div>
+                                <ChevronDown
+                                    className={`w-4 h-4 text-slate-400 transition-transform duration-200 hidden sm:block ${
+                                        avatarOpen ? 'rotate-180' : ''
+                                    }`}
+                                />
                             </button>
 
                             {avatarOpen && (
-                                <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-1 z-50">
-                                    <div className="px-4 py-2.5 border-b border-gray-100">
-                                        <p className="text-xs font-semibold text-gray-400">Masuk sebagai</p>
-                                        <p className="text-sm font-bold text-gray-800 truncate uppercase mt-0.5">
+                                <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200/80 py-1 z-50">
+                                    <div className="px-4 py-2.5 border-b border-slate-100">
+                                        <p className="text-xs font-semibold text-slate-400">Masuk sebagai</p>
+                                        <p className="text-sm font-bold text-slate-800 truncate mt-0.5">
                                             {user?.name}
                                         </p>
-                                        <p className="text-[10px] text-gray-500 font-medium truncate mt-0.5">
+                                        <p className="text-[11px] text-slate-500 truncate mt-0.5">
                                             {user?.email}
                                         </p>
                                     </div>
@@ -341,20 +380,20 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                         <Link
                                             href="/admin/settings"
                                             onClick={() => setAvatarOpen(false)}
-                                            className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+                                            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors"
                                         >
                                             <Settings className="w-4 h-4" />
                                             Pengaturan Sistem
                                         </Link>
                                     </div>
-                                    <div className="border-t border-gray-100 py-1">
+                                    <div className="border-t border-slate-100 py-1">
                                         <button
                                             type="button"
                                             onClick={() => {
                                                 setAvatarOpen(false);
                                                 setLogoutModalOpen(true);
                                             }}
-                                            className="w-full flex items-center gap-2 px-4 py-2 text-xs font-bold text-red-600 hover:bg-red-50 transition-colors text-left"
+                                            className="w-full flex items-center gap-2 px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors text-left"
                                         >
                                             <LogOut className="w-4 h-4" />
                                             Keluar / Logout
@@ -367,28 +406,7 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                 </header>
 
                 {/* Main Scrollable Content */}
-                <main className="flex-1 overflow-y-auto bg-slate-50 p-4 md:p-8">
-                    {breadcrumbs?.length > 0 && (
-                        <nav className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">
-                            <Link href="/admin/dashboard" className="hover:text-green-900 flex items-center gap-1">
-                                <Home className="w-3.5 h-3.5" />
-                                Admin
-                            </Link>
-                            {breadcrumbs.map((b, idx) => (
-                                <React.Fragment key={idx}>
-                                    <span>/</span>
-                                    {b.url ? (
-                                        <Link href={b.url} className="hover:text-green-900">
-                                            {b.label}
-                                        </Link>
-                                    ) : (
-                                        <span className="text-green-900">{b.label}</span>
-                                    )}
-                                </React.Fragment>
-                            ))}
-                        </nav>
-                    )}
-
+                <main className="flex-1 overflow-y-auto bg-[#f4f7f6] p-4 sm:p-6">
                     {children}
                 </main>
             </div>
