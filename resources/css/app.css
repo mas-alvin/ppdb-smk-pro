@@ -4,14 +4,23 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@source '../**/*.jsx';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'Inter', sans-serif;
+    --font-landing: 'Open Sans', 'Segoe UI', sans-serif;
+
+    --color-brand-700: #0b4fd8;
+    --color-brand-600: #1565f5;
+    --color-brand-500: #2b8cff;
+    --color-brand-400: #38c8ff;
+    --color-accent: #ff8a1f;
+    --color-accent-dark: #f26a00;
+    --color-lime-cta: #7ee02e;
 
     --color-primary: #10b77f;
-    --color-accent: #f59e0b;
     --color-background-light: #f6f8f7;
     --color-background-dark: #10221c;
     --color-emerald-dark: #064e3b;
