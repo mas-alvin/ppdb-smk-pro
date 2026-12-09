@@ -43,35 +43,39 @@ export default function StatCard({
 
     return (
         <div
-            className={`bg-white rounded-r-sm rounded-l-none border border-slate-200/90 border-l-4 ${style.borderLeft} px-4 py-3.5 shadow-xs hover:shadow-md transition-all flex items-center gap-3.5 ${className}`}
+            className={`bg-white rounded-sm border border-slate-200/90 p-3 shadow-xs hover:shadow-md transition-all ${className}`}
         >
             <div
-                className={`size-10 rounded-sm flex items-center justify-center shrink-0 ${style.iconBox}`}
+                className={`border-l-4 ${style.borderLeft} pl-3.5 pr-1 py-0.5 flex items-center gap-3.5`}
             >
-                {IconComponent ? (
-                    <IconComponent className="w-5 h-5" />
-                ) : (
-                    <LucideNavIcon name={iconName} className="w-5 h-5" />
-                )}
-            </div>
-
-            <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">
-                    {label}
-                </p>
-                <div className="flex items-baseline gap-1.5 mt-0.5">
-                    <span className="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">
-                        {typeof value === 'number' ? value.toLocaleString('id-ID') : value}
-                    </span>
-                    {unit && (
-                        <span className="text-xs font-semibold text-slate-400">{unit}</span>
+                <div
+                    className={`size-10 rounded-sm flex items-center justify-center shrink-0 ${style.iconBox}`}
+                >
+                    {IconComponent ? (
+                        <IconComponent className="w-5 h-5" />
+                    ) : (
+                        <LucideNavIcon name={iconName} className="w-5 h-5" />
                     )}
                 </div>
-                {hint && (
-                    <p className={`text-[11px] font-semibold mt-0.5 truncate ${style.subtext}`}>
-                        {hint}
+
+                <div className="min-w-0 flex-1">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">
+                        {label}
                     </p>
-                )}
+                    <div className="flex items-baseline gap-1.5 mt-0.5">
+                        <span className="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">
+                            {typeof value === 'number' ? value.toLocaleString('id-ID') : value}
+                        </span>
+                        {unit && (
+                            <span className="text-xs font-semibold text-slate-400">{unit}</span>
+                        )}
+                    </div>
+                    {hint && (
+                        <p className={`text-[11px] font-semibold mt-0.5 truncate ${style.subtext}`}>
+                            {hint}
+                        </p>
+                    )}
+                </div>
             </div>
         </div>
     );
