@@ -28,63 +28,67 @@ export default function Dashboard({
     const dashOffset = 283 - (283 * progress) / 100;
 
     return (
-        <StudentLayout title="Dashboard - Portal PPDB">
-            <main className="relative max-w-auto px-4 sm:mx-auto md:mx-28 sm:px-6 lg:px-8 py-6 sm:py-8">
-                {/* Header */}
-                <div className="mb-8 sm:mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <StudentLayout title="Dashboard">
+            {/* Hero Banner Hijau (Seragam dengan Landing Page) */}
+            <section
+                className="bg-green-900 bg-cover bg-center text-white py-10 sm:py-14"
+                style={{ backgroundImage: "url('/images/bg-green.webp')" }}
+            >
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     <div>
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-green-100 text-green-800 text-xs font-black mb-4 border border-green-200">
-                            STUDENT PORTAL
+                        <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 rounded-full px-3.5 py-1 text-xs font-bold mb-4">
+                            <User className="w-3.5 h-3.5 text-yellow-400" />
+                            <span>Portal Calon Peserta Didik</span>
                         </div>
 
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-green-950 leading-tight">
+                        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
                             Selamat Datang,{' '}
-                            <br className="sm:hidden" />
-                            <span className="text-transparent bg-clip-text bg-linear-to-r from-green-700 to-green-900">
-                                {user?.name}!
-                            </span>
-                        </h2>
+                            <span className="text-yellow-300">{user?.name}!</span>
+                        </h1>
 
-                        <p className="text-slate-500 mt-3 text-sm sm:text-base lg:text-lg">
-                            Kelola pendaftaran dan pantau status Anda di sini.
+                        <p className="text-emerald-50/90 mt-2 text-sm sm:text-base max-w-xl">
+                            Kelola formulir pendaftaran, unggah berkas persyaratan, dan pantau progres verifikasi Anda di sini.
                         </p>
 
                         {registration && (
-                            <div className="mt-6 flex flex-wrap gap-3">
+                            <div className="mt-5 flex flex-wrap gap-3">
                                 <a
                                     href="/pendaftaran/download-bukti"
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-green-900 text-white text-[10px] sm:text-xs font-black uppercase tracking-widest hover:bg-green-800 transition-all shadow-xl shadow-green-900/10 border border-green-800"
+                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-yellow-400 hover:bg-yellow-300 text-green-950 text-xs sm:text-sm font-extrabold transition shadow-lg shadow-green-950/20"
                                 >
                                     <FileDown className="w-4 h-4" />
-                                    UNDUH BUKTI PENDAFTARAN (PDF)
+                                    Unduh Bukti Pendaftaran (PDF)
                                 </a>
                                 <Link
                                     href="/status"
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-green-900 text-[10px] sm:text-xs font-black uppercase tracking-widest hover:bg-slate-50 transition-all border border-slate-200"
+                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-bold transition"
                                 >
                                     <Eye className="w-4 h-4" />
-                                    LIHAT STATUS
+                                    Lihat Status
                                 </Link>
                             </div>
                         )}
                     </div>
 
-                    <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-3">
-                            <div className="size-12 rounded-lg bg-yellow-500 flex items-center justify-center text-green-950 shadow-lg shadow-yellow-500/20">
-                                <User className="w-6 h-6" />
-                            </div>
-                            <div className="text-right sm:block">
-                                <p className="text-[10px] sm:text-xs font-black text-slate-400 uppercase tracking-widest">
-                                    No. Registrasi
-                                </p>
-                                <p className="text-base sm:text-lg font-bold text-green-900">
-                                    {registration ? registration.reg_number : 'Belum Terdaftar'}
-                                </p>
-                            </div>
+                    <div className="flex items-center gap-4 bg-white/10 border border-white/20 rounded-lg px-5 py-4 backdrop-blur-xs self-start lg:self-center shrink-0">
+                        <div className="size-11 rounded-lg bg-yellow-400 flex items-center justify-center text-green-950 shrink-0 shadow-md">
+                            <User className="w-5 h-5" />
+                        </div>
+                        <div>
+                            <p className="text-[11px] font-bold text-emerald-100/80 uppercase tracking-wider">
+                                No. Registrasi
+                            </p>
+                            <p className="text-base sm:text-lg font-extrabold text-white mt-0.5">
+                                {registration ? registration.reg_number : 'Belum Terdaftar'}
+                            </p>
                         </div>
                     </div>
                 </div>
+            </section>
+
+            {/* Konten Putih Utama */}
+            <section className="py-10 sm:py-12 bg-white">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
                 {/* Grid Layout */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -319,7 +323,8 @@ export default function Dashboard({
                         </div>
                     </div>
                 </div>
-            </main>
+                </div>
+            </section>
         </StudentLayout>
     );
 }

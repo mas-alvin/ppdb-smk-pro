@@ -8,20 +8,28 @@ export default function Status({ registration = null, progress = 0, stages = [] 
 
     return (
         <StudentLayout title="Status Pendaftaran">
-            <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
-                <div className="max-w-full sm:mx-auto md:mx-28">
-                    {/* Header */}
-                    <div className="mb-12">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-green-100 text-green-800 text-xs font-black mb-4 border border-green-200">
-                            REGISTRATION TRACKING
-                        </div>
-                        <h1 className="text-4xl md:text-5xl font-black text-green-950 tracking-tight leading-tight">
-                            Status Pendaftaran
-                        </h1>
-                        <p className="mt-2 text-slate-500 text-lg">
-                            Pantau perkembangan proses seleksi Anda secara real-time.
-                        </p>
+            {/* Hero Header Hijau */}
+            <section
+                className="bg-green-900 bg-cover bg-center text-white py-10 sm:py-14"
+                style={{ backgroundImage: "url('/images/bg-green.webp')" }}
+            >
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+                    <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 rounded-full px-3.5 py-1 text-xs font-bold mb-4">
+                        <Calendar className="w-4 h-4 text-yellow-400" />
+                        <span>Pelacakan Seleksi Real-Time</span>
                     </div>
+                    <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight mb-2">
+                        Status Pendaftaran
+                    </h1>
+                    <p className="text-sm sm:text-base text-emerald-50 max-w-2xl mx-auto leading-relaxed">
+                        Pantau perkembangan proses seleksi dan verifikasi berkas Anda secara langsung.
+                    </p>
+                </div>
+            </section>
+
+            {/* Konten Putih */}
+            <section className="py-10 sm:py-12 bg-white">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
                     {/* Main Status Card */}
                     <div className="bg-white rounded-lg p-8 md:p-12 shadow-2xl shadow-slate-200 border border-slate-100 mb-10 overflow-hidden relative">
@@ -277,7 +285,7 @@ export default function Status({ registration = null, progress = 0, stages = [] 
                         </Link>
                     </div>
                 </div>
-            </div>
+            </section>
         </StudentLayout>
     );
 }

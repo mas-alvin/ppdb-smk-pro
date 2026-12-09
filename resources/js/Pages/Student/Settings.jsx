@@ -25,20 +25,30 @@ export default function Settings() {
     };
 
     return (
-        <StudentLayout title="Pengaturan Keamanan - Portal PPDB">
-            <div className="min-h-screen bg-slate-50">
-                <main className="relative max-w-2xl px-4 mx-auto py-8">
-                    <div className="mb-8">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-green-100 text-green-800 text-xs font-black mb-4 border border-green-200 uppercase tracking-wider">
-                            Pengaturan
-                        </div>
-                        <h2 className="text-3xl font-black tracking-tight text-green-950">Keamanan Akun</h2>
-                        <p className="text-slate-500 mt-2 text-sm">
-                            Perbarui password Anda secara berkala untuk menjaga keamanan akun portal pendaftaran.
-                        </p>
+        <StudentLayout title="Pengaturan Keamanan">
+            {/* Hero Header Hijau */}
+            <section
+                className="bg-green-900 bg-cover bg-center text-white py-10 sm:py-14"
+                style={{ backgroundImage: "url('/images/bg-green.webp')" }}
+            >
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+                    <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 rounded-full px-3.5 py-1 text-xs font-bold mb-4">
+                        <Lock className="w-4 h-4 text-yellow-400" />
+                        <span>Keamanan Akun Siswa</span>
                     </div>
+                    <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight mb-2">
+                        Pengaturan Keamanan
+                    </h1>
+                    <p className="text-sm sm:text-base text-emerald-50 max-w-2xl mx-auto leading-relaxed">
+                        Perbarui password Anda secara berkala untuk menjaga keamanan akun portal pendaftaran.
+                    </p>
+                </div>
+            </section>
 
-                    <div className="bg-white rounded-lg p-6 sm:p-8 border border-slate-100 shadow-sm">
+            {/* Konten Putih */}
+            <section className="py-10 sm:py-12 bg-white">
+                <div className="max-w-2xl px-4 sm:px-6 mx-auto">
+                    <div className="bg-white rounded-lg p-6 sm:p-8 border border-slate-200 shadow-sm">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <FormInput
                                 type="password"
@@ -90,8 +100,8 @@ export default function Settings() {
                             </div>
                         </form>
                     </div>
-                </main>
-            </div>
+                </div>
+            </section>
         </StudentLayout>
     );
 }
