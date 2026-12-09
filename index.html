@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPDB SMK Al-Mujtama' | Penerimaan Peserta Didik Baru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 700: '#0b4fd8', 600: '#1565f5', 500: '#2b8cff', 400: '#38c8ff' },
+            accent: { DEFAULT: '#ff8a1f', dark: '#f26a00' },
+            lime: { cta: '#7ee02e' }
+          },
+          fontFamily: { sans: ['Open Sans', 'Segoe UI', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+
+<body class="font-sans text-white min-h-screen bg-brand-700 bg-cover bg-center"
+      style="background-image: url('bg-700.webp');">
+
+  <!-- NAVBAR -->
+  <header class="w-full">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-full bg-white text-brand-700 font-extrabold flex items-center justify-center">AM</div>
+        <div class="leading-tight">
+          <p class="font-extrabold text-lg">SMK Al-Mujtama'</p>
+          <p class="text-xs text-blue-100">Penerimaan Peserta Didik Baru</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold">
+        <a href="#beranda" class="hover:text-blue-200">BERANDA</a>
+        <a href="#jurusan" class="hover:text-blue-200">JURUSAN</a>
+        <a href="#jalur" class="hover:text-blue-200">JALUR</a>
+        <a href="#alur" class="hover:text-blue-200">ALUR</a>
+        <a href="#kontak" class="hover:text-blue-200">KONTAK</a>
+        <a href="#daftar" class="text-accent font-extrabold">DAFTAR</a>
+        <a href="#login" class="border border-white rounded px-3 py-1 hover:bg-white hover:text-brand-700">Log In</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="beranda" class="max-w-6xl mx-auto px-4 pt-10 pb-16 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+        #SiapBerprestasi <br /> #MasaDepanCerah
+      </h1>
+      <h2 class="mt-3 text-xl md:text-2xl font-semibold text-blue-100">
+        PPDB Tahun Ajaran 2027/2028 SMK Al-Mujtama'
+      </h2>
+      <p class="mt-4 text-blue-50 leading-relaxed max-w-lg">
+        Daftarkan putra-putri Anda di SMK Al-Mujtama' dan siapkan bekal keterampilan,
+        karakter, dan kompetensi untuk dunia kerja maupun melanjutkan studi.
+        Pendaftaran online mudah, cepat, dan aman.
+      </p>
+      <a href="#daftar"
+         class="inline-flex items-center gap-2 mt-6 bg-accent hover:bg-accent-dark text-white font-bold px-6 py-3 rounded-md shadow-lg shadow-orange-900/30 transition">
+        DAFTAR SEKARANG <span>→</span>
+      </a>
+    </div>
+
+    <div class="relative flex justify-center">
+      <div class="absolute inset-0 m-auto w-80 h-80 md:w-96 md:h-96"></div>
+      <img src="Modern Student Learning Banner.png" alt="Siswa SMK Al-Mujtama'"
+           class="relative w-full max-w-md drop-shadow-2xl" />
+    </div>
+  </section>
+
+  <!-- CEK STATUS (kotak hijau) -->
+  <section id="daftar" class="max-w-4xl mx-auto px-4">
+    <div class="bg-lime-cta rounded-lg p-6 md:p-8 grid md:grid-cols-[1fr_2fr] gap-6 items-center text-slate-900 shadow-xl">
+      <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 leading-snug">
+        Cek status pendaftaranmu di sini
+      </h3>
+      <form class="flex flex-col sm:flex-row gap-3" action="#" onsubmit="event.preventDefault();">
+        <input type="text" placeholder="Masukkan nomor pendaftaran / NISN"
+               class="flex-1 rounded-md border border-slate-300 px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <button type="submit"
+                class="bg-accent hover:bg-accent-dark text-white font-bold px-6 py-3 rounded-md transition">
+          Cek Status
+        </button>
+      </form>
+    </div>
+
+    <!-- Jalur -->
+    <div id="jalur" class="mt-6 flex flex-wrap justify-center gap-4 text-sm font-bold">
+      <span class="bg-white/15 border border-white/30 rounded-full px-4 py-2">Jalur Prestasi</span>
+      <span class="bg-white/15 border border-white/30 rounded-full px-4 py-2">Jalur Reguler</span>
+      <span class="bg-white/15 border border-white/30 rounded-full px-4 py-2">Jalur Afirmasi</span>
+      <span class="bg-white/15 border border-white/30 rounded-full px-4 py-2">Jalur Undangan</span>
+    </div>
+  </section>
+
+  <!-- KARTU INFO -->
+  <section class="max-w-6xl mx-auto px-4 py-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <article id="jurusan" class="bg-white text-slate-800 rounded-lg overflow-hidden shadow-xl">
+      <div class="bg-gradient-to-r from-accent to-orange-400 text-white text-center py-4">
+        <h4 class="text-2xl font-extrabold">Jurusan</h4>
+      </div>
+      <ul class="p-6 space-y-3 text-sm">
+        <li>• Teknik Komputer dan Jaringan</li>
+        <li>• Rekayasa Perangkat Lunak</li>
+        <li>• Akuntansi dan Keuangan</li>
+        <li>• Tata Boga / Perhotelan</li>
+      </ul>
+    </article>
+
+    <article class="bg-white text-slate-800 rounded-lg overflow-hidden shadow-xl">
+      <div class="bg-gradient-to-r from-sky-400 to-brand-500 text-white text-center py-4">
+        <h4 class="text-2xl font-extrabold">Beasiswa</h4>
+      </div>
+      <p class="p-6 text-sm leading-relaxed">
+        Tersedia program beasiswa dan keringanan biaya bagi calon siswa berprestasi
+        dan siswa dari keluarga kurang mampu. Informasi selengkapnya dapat ditanyakan
+        langsung ke panitia PPDB.
+      </p>
+    </article>
+
+    <article id="alur" class="bg-white text-slate-800 rounded-lg overflow-hidden shadow-xl">
+      <div class="bg-gradient-to-r from-brand-600 to-blue-900 text-white text-center py-4">
+        <h4 class="text-2xl font-extrabold">Alur Pendaftaran</h4>
+      </div>
+      <ol class="p-6 space-y-3 text-sm list-decimal list-inside">
+        <li>Isi formulir pendaftaran online</li>
+        <li>Unggah berkas persyaratan</li>
+        <li>Ikuti seleksi / tes sesuai jalur</li>
+        <li>Pengumuman hasil seleksi</li>
+        <li>Daftar ulang di sekolah</li>
+      </ol>
+    </article>
+
+  </section>
+
+  <!-- FOOTER / KONTAK -->
+  <footer id="kontak" class="bg-brand-700/80 border-t border-white/20">
+    <div class="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <p class="font-extrabold text-base mb-2">SMK Al-Mujtama'</p>
+        <p class="text-blue-100">Jl. [alamat sekolah], Surabaya, Jawa Timur</p>
+      </div>
+      <div>
+        <p class="font-extrabold text-base mb-2">Kontak Panitia</p>
+        <p class="text-blue-100">Telp/WA: [nomor]</p>
+        <p class="text-blue-100">Email: [email]</p>
+      </div>
+      <div>
+        <p class="font-extrabold text-base mb-2">Jadwal</p>
+        <p class="text-blue-100">Pendaftaran: [tanggal] s.d. [tanggal]</p>
+        <p class="text-blue-100">Pengumuman: [tanggal]</p>
+      </div>
+    </div>
+    <p class="text-center text-xs text-blue-100 pb-6">© 2027 SMK Al-Mujtama'. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

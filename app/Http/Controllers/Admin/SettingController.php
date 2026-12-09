@@ -5,25 +5,38 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Exception;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class SettingController extends Controller
 {
     /**
      * Display configuration system panel.
      */
-    public function index()
+    public function index(): Response
     {
-        $settings = Setting::all()->keyBy('key');
+        $brochurePath = Setting::getValue('school_brochure');
 
-        return view('pages.admin.settings.index', compact('settings'));
+        return Inertia::render('Admin/Settings/Index', [
+            'settings' => [
+                'school_name' => Setting::getValue('school_name', "SMK AL-MUJTAMA'"),
+                'academic_year' => Setting::getValue('academic_year', '2026/2027'),
+                'max_upload_size' => (int) (Setting::getValue('max_upload_size', 2048) / 1024),
+                'timezone' => Setting::getValue('timezone', 'WIB'),
+                'school_address' => Setting::getValue('school_address', 'Jl. Raya Pegantenan No.KM. 09, Tengracak, Plakpak, Kec. Pegantenan, Kabupaten Pamekasan, Jawa Timur 69361'),
+                'school_brochure' => $brochurePath,
+                'brochure_url' => $brochurePath ? Storage::url($brochurePath) : null,
+            ],
+        ]);
     }
 
     /**
      * Update general settings.
      */
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
         $request->validate([
             'school_name' => 'required|string|max:255',
@@ -48,7 +61,7 @@ class SettingController extends Controller
 
             Setting::updateOrCreate(
                 ['key' => 'max_upload_size'],
-                ['value' => $request->max_upload_size * 1024, 'type' => 'integer'] // stored in KB
+                ['value' => $request->max_upload_size * 1024, 'type' => 'integer']
             );
 
             Setting::updateOrCreate(
@@ -80,31 +93,28 @@ class SettingController extends Controller
     /**
      * Upload the school brochure.
      */
-    public function uploadBrochure(Request $request)
+    public function uploadBrochure(Request $request): RedirectResponse
     {
         $request->validate([
-            'brochure' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120', // Max 5MB brochure
+            'brochure' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
         ]);
 
         try {
             if ($request->hasFile('brochure')) {
                 $file = $request->file('brochure');
 
-                // Delete old brochure if exists
                 $oldPath = Setting::getValue('school_brochure');
                 if ($oldPath && Storage::disk('public')->exists($oldPath)) {
                     Storage::disk('public')->delete($oldPath);
                 }
 
-                // Store the new brochure file
-                $filename = 'brosur_ppdb_'.time().'.'.$file->getClientOriginalExtension();
+                $filename = 'brosur_ppdb_' . time() . '.' . $file->getClientOriginalExtension();
                 $path = $file->storeAs('brochures', $filename, 'public');
 
                 if (! $path) {
                     throw new Exception('Gagal menulis file brosur ke disk.');
                 }
 
-                // Update database setting
                 Setting::updateOrCreate(
                     ['key' => 'school_brochure'],
                     [
@@ -126,7 +136,7 @@ class SettingController extends Controller
     /**
      * Delete the school brochure.
      */
-    public function deleteBrochure()
+    public function deleteBrochure(): RedirectResponse
     {
         try {
             $path = Setting::getValue('school_brochure');
@@ -134,7 +144,6 @@ class SettingController extends Controller
                 Storage::disk('public')->delete($path);
             }
 
-            // Remove settings entry
             Setting::where('key', 'school_brochure')->delete();
 
             return back()->with('success', 'Brosur pendaftaran berhasil dihapus!');

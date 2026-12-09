@@ -6,9 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Services\AuthService;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
 use Exception;
+use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class AuthController extends Controller
 {
@@ -22,17 +23,17 @@ class AuthController extends Controller
     /**
      * Show the login view.
      */
-    public function showLogin(): View
+    public function showLogin(): Response
     {
-        return view('pages.auth.login');
+        return Inertia::render('Auth/Login');
     }
 
     /**
      * Show the register view.
      */
-    public function showRegister(): View
+    public function showRegister(): Response
     {
-        return view('pages.auth.register');
+        return Inertia::render('Auth/Register');
     }
 
     /**
@@ -42,11 +43,11 @@ class AuthController extends Controller
     {
         try {
             $credentials = $request->only('email', 'password');
-            $remember = $request->has('remember');
+            $remember = $request->boolean('remember');
 
             if ($this->authService->login($credentials, $remember)) {
                 $request->session()->regenerate();
-                
+
                 $user = auth()->user();
                 if ($user->role === 'admin') {
                     return redirect()->intended(route('admin.dashboard'))
@@ -60,7 +61,6 @@ class AuthController extends Controller
             return back()->withErrors([
                 'email' => 'Kredensial yang Anda berikan tidak cocok dengan data kami.',
             ])->onlyInput('email');
-
         } catch (Exception $e) {
             return back()->with('error', $e->getMessage());
         }
@@ -76,7 +76,6 @@ class AuthController extends Controller
 
             return redirect()->route('login')
                 ->with('success', 'Registrasi berhasil! Silakan login menggunakan akun Anda.');
-                
         } catch (Exception $e) {
             return back()->with('error', $e->getMessage())->withInput();
         }
@@ -88,6 +87,7 @@ class AuthController extends Controller
     public function logout(): RedirectResponse
     {
         $this->authService->logout();
+
         return redirect()->route('login')->with('success', 'Anda telah berhasil logout.');
     }
 }

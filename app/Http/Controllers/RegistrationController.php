@@ -3,11 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Students\StoreRegistrationRequest;
+use App\Models\Jurusan;
+use App\Models\Registration;
+use App\Models\Wave;
+use App\Services\DocumentService;
+use App\Services\PromoteStudentService;
 use App\Services\RegistrationService;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Exception;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class RegistrationController extends Controller
 {
@@ -26,35 +33,53 @@ class RegistrationController extends Controller
         $user = auth()->user();
         $registration = $this->registrationService->getRegistrationByUserId($user->id);
 
-        if (!$registration) {
+        if (! $registration) {
             return back()->with('error', 'Data pendaftaran tidak ditemukan.');
         }
 
         $registration->load(['jurusan', 'wave']);
 
         $pdf = Pdf::loadView('pages.students.registration-proof', compact('registration'));
-        
+
         return $pdf->download('Bukti-Pendaftaran-' . $registration->nisn . '.pdf');
     }
 
     /**
      * Show the form for creating a new registration or display existing data.
      */
-    public function create()
+    public function create(): Response
     {
         $user = auth()->user();
         $registration = $this->registrationService->getRegistrationByUserId($user->id);
-        
-        // Find Active Wave
-        $activeWave = \App\Models\Wave::where('status', 'open')
+
+        if ($registration) {
+            $registration->load(['jurusan', 'wave']);
+        }
+
+        $activeWave = Wave::where('status', 'open')
             ->whereDate('start_date', '<=', today())
             ->whereDate('end_date', '>=', today())
             ->first();
 
-        // Fetch active majors
-        $jurusans = \App\Models\Jurusan::where('is_active', true)->get();
+        $jurusans = Jurusan::where('is_active', true)->get(['id', 'nama_jurusan', 'kode_jurusan']);
 
-        return view('pages.students.wizard', compact('registration', 'jurusans', 'activeWave'));
+        return Inertia::render('Student/Wizard', [
+            'registration' => $registration ? [
+                ...$registration->toArray(),
+                'jurusan_name' => $registration->jurusan?->nama_jurusan,
+                'tanggal_lahir_formatted' => $registration->tanggal_lahir
+                    ? \Carbon\Carbon::parse($registration->tanggal_lahir)->format('d M Y')
+                    : '-',
+                'created_at_formatted' => $registration->created_at?->format('d M Y'),
+            ] : null,
+            'jurusans' => $jurusans,
+            'activeWave' => $activeWave ? [
+                'id' => $activeWave->id,
+                'name' => $activeWave->name,
+                'is_full' => $activeWave->isFull(),
+                'ends_in_human' => $activeWave->end_date?->endOfDay()->diffForHumans(),
+            ] : null,
+        ]);
     }
 
     /**
@@ -76,12 +101,31 @@ class RegistrationController extends Controller
     }
 
     /**
-     * Display the specified registration for admin.
+     * Display all registrations for admin.
      */
-    public function index()
+    public function index(): Response
     {
-        $registrations = $this->registrationService->getAllRegistrations();
-        return view('pages.admin.registrations.index', compact('registrations'));
+        $registrations = Registration::with(['user', 'jurusan', 'wave'])
+            ->latest()
+            ->get()
+            ->map(fn ($reg) => [
+                'id' => $reg->id,
+                'reg_number' => '#' . str_pad((string) $reg->id, 6, '0', STR_PAD_LEFT),
+                'nama_lengkap' => $reg->nama_lengkap,
+                'nisn' => $reg->nisn,
+                'nik' => $reg->nik,
+                'asal_sekolah' => $reg->asal_sekolah,
+                'jurusan' => $reg->jurusan?->nama_jurusan ?? '-',
+                'wave' => $reg->wave?->name ?? '-',
+                'status' => $reg->status,
+                'is_synced_to_datacenter' => (bool) $reg->is_synced_to_datacenter,
+                'created_at' => $reg->created_at?->toIso8601String(),
+                'created_at_formatted' => $reg->created_at?->format('d M Y H:i'),
+            ]);
+
+        return Inertia::render('Admin/Registrations/Index', [
+            'registrations' => $registrations,
+        ]);
     }
 
     public function exportPdf()
@@ -89,17 +133,17 @@ class RegistrationController extends Controller
         $registrations = $this->registrationService->getAllRegistrations();
         $pdf = Pdf::loadView('pages.admin.registrations.export-pdf', compact('registrations'))
             ->setPaper('a4', 'landscape');
-            
+
         return $pdf->download('Daftar-Pendaftar-PPDB-' . now()->format('Y-m-d') . '.pdf');
     }
 
     /**
      * Display the specified registration for admin.
      */
-    public function show(int $id)
+    public function show(int $id): Response
     {
-        $registration = \App\Models\Registration::with('user.documents')->findOrFail($id);
-        
+        $registration = Registration::with(['user.documents', 'jurusan', 'wave'])->findOrFail($id);
+
         $documentTypes = [
             'ijazah' => 'Ijazah Terakhir',
             'skhun' => 'SKHUN / Surat Keterangan Lulus',
@@ -108,7 +152,25 @@ class RegistrationController extends Controller
             'pasfoto' => 'Pas Foto 3x4',
         ];
 
-        return view('pages.admin.registrations.show', compact('registration', 'documentTypes'));
+        $documentsByType = $registration->user?->documents
+            ?->keyBy('document_type')
+            ->map(fn ($doc) => [
+                'id' => $doc->id,
+                'document_type' => $doc->document_type,
+                'status' => $doc->status,
+                'admin_note' => $doc->admin_note,
+                'file_url' => $doc->file_url,
+            ]) ?? collect();
+
+        return Inertia::render('Admin/Registrations/Show', [
+            'registration' => [
+                ...$registration->toArray(),
+                'jurusan_name' => $registration->jurusan?->nama_jurusan ?? 'BELUM MEMILIH',
+                'wave_name' => $registration->wave?->name ?? '-',
+                'documents' => $documentsByType,
+            ],
+            'documentTypes' => $documentTypes,
+        ]);
     }
 
     /**
@@ -119,15 +181,17 @@ class RegistrationController extends Controller
         try {
             $request->validate([
                 'status' => 'required|in:verified,rejected',
-                'catatan_admin' => 'nullable|string'
+                'catatan_admin' => 'nullable|string',
             ]);
 
-            // Cek kelengkapan dokumen jika admin mencoba menyetujui
             if ($request->status === 'verified') {
-                $registration = \App\Models\Registration::findOrFail($id);
+                $registration = Registration::findOrFail($id);
                 $requiredDocs = ['ijazah', 'skhun', 'kk', 'akta', 'pasfoto'];
-                $uploadedDocs = $registration->user->documents()->where('status', 'verified')->pluck('document_type')->toArray();
-                
+                $uploadedDocs = $registration->user->documents()
+                    ->where('status', 'verified')
+                    ->pluck('document_type')
+                    ->toArray();
+
                 $missing = array_diff($requiredDocs, $uploadedDocs);
                 if (count($missing) > 0) {
                     return back()->with('error', 'Tidak dapat menyetujui pendaftaran. Ada dokumen yang belum diunggah atau belum diverifikasi: ' . implode(', ', $missing));
@@ -160,12 +224,12 @@ class RegistrationController extends Controller
     /**
      * Update the status of an individual document.
      */
-    public function updateDocumentStatus(Request $request, int $documentId, \App\Services\DocumentService $documentService): RedirectResponse
+    public function updateDocumentStatus(Request $request, int $documentId, DocumentService $documentService): RedirectResponse
     {
         try {
             $request->validate([
                 'status' => 'required|in:verified,rejected',
-                'admin_note' => 'nullable|string'
+                'admin_note' => 'nullable|string',
             ]);
 
             $documentService->updateDocumentStatus(
@@ -188,9 +252,9 @@ class RegistrationController extends Controller
     public function manualPromote(int $id): RedirectResponse
     {
         try {
-            $registration = \App\Models\Registration::findOrFail($id);
-            
-            app(\App\Services\PromoteStudentService::class)->promote($registration);
+            $registration = Registration::findOrFail($id);
+
+            app(PromoteStudentService::class)->promote($registration);
 
             return back()->with('success', 'Pendaftaran berhasil disinkronkan ke Data Center.')
                 ->with('active_tab', 'identitas');

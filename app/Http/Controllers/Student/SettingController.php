@@ -3,24 +3,27 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class SettingController extends Controller
 {
     /**
      * Show the student settings page.
      */
-    public function index()
+    public function index(): Response
     {
-        return view('pages.students.settings');
+        return Inertia::render('Student/Settings');
     }
 
     /**
      * Update the student's password.
      */
-    public function updatePassword(Request $request)
+    public function updatePassword(Request $request): RedirectResponse
     {
         $request->validate([
             'current_password' => ['required', 'current_password'],
