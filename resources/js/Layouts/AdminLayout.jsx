@@ -92,15 +92,15 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                 </div>
 
                 {/* Navigation */}
-                <nav className="flex-1 px-3 py-5 space-y-6 overflow-y-auto">
+                <nav className="flex-1 py-5 space-y-6 overflow-y-auto">
                     {adminNavigation.map((group) => (
                         <div key={group.id}>
                             {!sidebarCollapsed && (
-                                <p className="px-3 mb-2 text-[10px] font-bold text-emerald-300/50 uppercase tracking-wider">
+                                <p className="px-4 mb-2 text-[10px] font-bold text-emerald-300/60 uppercase tracking-wider">
                                     {group.section_label}
                                 </p>
                             )}
-                            <div className="space-y-1">
+                            <div className="space-y-0.5">
                                 {group.items.map((item) => {
                                     const active = item.active;
                                     return (
@@ -109,16 +109,16 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                             href={item.disabled ? '#' : item.url}
                                             onClick={() => dispatch(setAdminSidebarOpen(false))}
                                             title={item.label}
-                                            className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition-all duration-200 ${
+                                            className={`group flex items-center gap-3 px-4 py-2.5 text-[13px] border-l-4 transition-all duration-150 ${
                                                 active
-                                                    ? 'bg-[#0e663f] text-white font-semibold shadow-sm'
-                                                    : 'text-emerald-100/75 font-medium hover:bg-white/5 hover:text-white'
+                                                    ? 'bg-[#04311b] border-[#d9f99d] text-[#d9f99d] font-semibold'
+                                                    : 'border-transparent text-emerald-100/80 font-medium hover:bg-white/5 hover:text-white'
                                             } ${item.disabled ? 'opacity-40 pointer-events-none' : ''}`}
                                         >
                                             <div
                                                 className={`shrink-0 ${
                                                     active
-                                                        ? 'text-lime-300'
+                                                        ? 'text-[#d9f99d]'
                                                         : 'text-emerald-200/70 group-hover:text-white'
                                                 }`}
                                             >
@@ -137,11 +137,11 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                     {/* Extra Operational Modules */}
                     <div>
                         {!sidebarCollapsed && (
-                            <p className="px-3 mb-2 text-[10px] font-bold text-emerald-300/50 uppercase tracking-wider">
+                            <p className="px-4 mb-2 text-[10px] font-bold text-emerald-300/60 uppercase tracking-wider">
                                 Operasional &amp; Audit
                             </p>
                         )}
-                        <div className="space-y-1">
+                        <div className="space-y-0.5">
                             {extraLinks.map(({ href, label, Icon }) => {
                                 const active = currentUrl.startsWith(href);
                                 return (
@@ -150,16 +150,16 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                         href={href}
                                         onClick={() => dispatch(setAdminSidebarOpen(false))}
                                         title={label}
-                                        className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] transition-all duration-200 ${
+                                        className={`group flex items-center gap-3 px-4 py-2.5 text-[13px] border-l-4 transition-all duration-150 ${
                                             active
-                                                ? 'bg-[#0e663f] text-white font-semibold shadow-sm'
-                                                : 'text-emerald-100/75 font-medium hover:bg-white/5 hover:text-white'
+                                                ? 'bg-[#04311b] border-[#d9f99d] text-[#d9f99d] font-semibold'
+                                                : 'border-transparent text-emerald-100/80 font-medium hover:bg-white/5 hover:text-white'
                                         }`}
                                     >
                                         <div
                                             className={`shrink-0 ${
                                                 active
-                                                    ? 'text-lime-300'
+                                                    ? 'text-[#d9f99d]'
                                                     : 'text-emerald-200/70 group-hover:text-white'
                                             }`}
                                         >
@@ -192,7 +192,7 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                 <button
                                     type="button"
                                     onClick={() => setLogoutModalOpen(true)}
-                                    className="p-1.5 text-emerald-200/70 hover:text-red-300 rounded-lg hover:bg-white/5 transition-colors"
+                                    className="p-1.5 text-emerald-200/70 hover:text-red-300 rounded-sm hover:bg-white/5 transition-colors"
                                     title="Keluar"
                                 >
                                     <LogOut className="w-4 h-4" />
@@ -211,7 +211,7 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                         <button
                             type="button"
                             onClick={handleToggleSidebar}
-                            className="p-2 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors focus:outline-none shrink-0"
+                            className="p-2 rounded-sm text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors focus:outline-none shrink-0"
                             aria-label="Toggle Sidebar"
                         >
                             <Menu className="w-5 h-5" />
@@ -268,7 +268,7 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                     setNotifOpen(!notifOpen);
                                     setAvatarOpen(false);
                                 }}
-                                className="relative p-2 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors focus:outline-none"
+                                className="relative p-2 rounded-sm text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors focus:outline-none"
                                 aria-label="Notifikasi"
                             >
                                 <Bell className="w-5 h-5" />
@@ -278,7 +278,7 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                             </button>
 
                             {notifOpen && (
-                                <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200/80 py-1 z-50">
+                                <div className="absolute right-0 mt-2 w-80 bg-white rounded-sm shadow-xl border border-slate-200/80 py-1 z-50">
                                     <div className="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
                                         <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                                             Notifikasi
@@ -298,7 +298,7 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                                                     onClick={() => setNotifOpen(false)}
                                                     className="flex gap-3 px-4 py-3 hover:bg-slate-50 border-b border-slate-50 last:border-0 transition-colors"
                                                 >
-                                                    <div className="shrink-0 size-8 bg-amber-50 rounded-lg flex items-center justify-center text-amber-600">
+                                                    <div className="shrink-0 size-8 bg-amber-50 rounded-sm flex items-center justify-center text-amber-600">
                                                         <UserPlus className="w-4 h-4" />
                                                     </div>
                                                     <div className="min-w-0 flex-1">
@@ -366,7 +366,7 @@ export default function AdminLayout({ title = 'Dashboard', breadcrumbs = [], chi
                             </button>
 
                             {avatarOpen && (
-                                <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200/80 py-1 z-50">
+                                <div className="absolute right-0 mt-2 w-56 bg-white rounded-sm shadow-xl border border-slate-200/80 py-1 z-50">
                                     <div className="px-4 py-2.5 border-b border-slate-100">
                                         <p className="text-xs font-semibold text-slate-400">Masuk sebagai</p>
                                         <p className="text-sm font-bold text-slate-800 truncate mt-0.5">

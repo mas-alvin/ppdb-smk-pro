@@ -23,7 +23,7 @@ export default function ConfirmModal({
             onClick={onClose}
         >
             <div
-                className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100"
+                className="bg-white rounded-sm shadow-2xl w-full max-w-md overflow-hidden border border-slate-100"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div
@@ -69,7 +69,7 @@ export default function ConfirmModal({
                         type="button"
                         onClick={onClose}
                         disabled={loading}
-                        className="px-4 py-2 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-slate-700 rounded-lg hover:bg-slate-200/60 transition-all"
+                        className="px-4 py-2 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-slate-700 rounded-sm hover:bg-slate-200/60 transition-all"
                     >
                         {cancelText}
                     </button>
@@ -77,7 +77,7 @@ export default function ConfirmModal({
                         type="button"
                         onClick={onConfirm}
                         disabled={loading}
-                        className={`px-5 py-2.5 text-white font-black text-xs rounded-lg uppercase tracking-wider transition-all shadow-md active:scale-95 disabled:opacity-60 ${
+                        className={`px-5 py-2.5 text-white font-black text-xs rounded-sm uppercase tracking-wider transition-all shadow-md active:scale-95 disabled:opacity-60 ${
                             isDanger
                                 ? 'bg-red-600 hover:bg-red-500 shadow-red-600/20'
                                 : 'bg-green-900 hover:bg-green-800 shadow-green-900/20'
