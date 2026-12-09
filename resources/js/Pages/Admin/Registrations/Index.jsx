@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link } from '@inertiajs/react';
 import { useDispatch, useSelector } from 'react-redux';
-import { CheckSquare, Eye, FileText } from 'lucide-react';
+import { CheckSquare, Eye, FileText, User } from 'lucide-react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import DataTable from '../../../components/DataTable';
 import {
@@ -23,34 +23,35 @@ export default function Index({ registrations = [] }) {
         () => [
             {
                 accessorKey: 'nama_lengkap',
-                header: 'Pendaftar',
+                header: 'Identitas Siswa',
                 cell: ({ row }) => (
                     <div className="flex items-center gap-3">
-                        <div className="size-10 rounded-sm bg-green-900 flex items-center justify-center text-white font-black text-xs shadow-lg shadow-green-900/20 shrink-0">
-                            {row.original.nama_lengkap?.charAt(0)?.toUpperCase() || '?'}
+                        <div className="size-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 shrink-0">
+                            <User className="w-4 h-4" />
                         </div>
                         <div>
-                            <p className="text-sm font-black text-green-950 uppercase tracking-tight">
-                                {row.original.nama_lengkap}
-                            </p>
-                            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">
-                                {row.original.created_at_formatted}
-                            </p>
+                            <p className="text-xs font-bold text-slate-900">{row.original.nama_lengkap}</p>
+                            <div className="flex items-center gap-1.5 mt-0.5">
+                                <span className="px-1.5 py-0.5 rounded-sm bg-blue-50 text-blue-700 text-[10px] font-semibold">
+                                    {row.original.reg_number}
+                                </span>
+                                <span className="text-[10px] text-slate-400">
+                                    NISN: {row.original.nisn}
+                                </span>
+                            </div>
                         </div>
                     </div>
                 ),
             },
             {
-                accessorKey: 'nisn',
-                header: 'NISN / NIK',
+                accessorKey: 'jurusan',
+                header: 'Jurusan & Gelombang',
                 cell: ({ row }) => (
                     <div>
-                        <p className="text-xs font-bold text-slate-700">
-                            NISN: {row.original.nisn}
-                        </p>
-                        <p className="text-[10px] text-slate-400 font-medium mt-0.5">
-                            NIK: {row.original.nik}
-                        </p>
+                        <span className="inline-block px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[10px] font-bold">
+                            {row.original.jurusan}
+                        </span>
+                        <p className="text-[10px] text-slate-400 mt-0.5">{row.original.wave}</p>
                     </div>
                 ),
             },
@@ -58,36 +59,47 @@ export default function Index({ registrations = [] }) {
                 accessorKey: 'asal_sekolah',
                 header: 'Asal Sekolah',
                 cell: ({ row }) => (
-                    <div>
-                        <p className="text-xs font-bold text-slate-700 uppercase tracking-tight">
-                            {row.original.asal_sekolah}
-                        </p>
-                        <p className="text-[10px] text-slate-400 mt-0.5">{row.original.jurusan}</p>
-                    </div>
+                    <span className="text-xs font-medium text-slate-700">
+                        {row.original.asal_sekolah}
+                    </span>
+                ),
+            },
+            {
+                accessorKey: 'created_at_formatted',
+                header: 'Tanggal Daftar',
+                cell: ({ row }) => (
+                    <span className="px-2 py-0.5 rounded-sm bg-slate-100 text-slate-600 text-[11px] font-medium">
+                        {row.original.created_at_formatted}
+                    </span>
                 ),
             },
             {
                 accessorKey: 'status',
-                header: 'Status',
+                header: 'Status Pendaftar',
                 cell: ({ row }) => {
                     const status = row.original.status;
-                    const cls =
-                        status === 'verified'
-                            ? 'bg-emerald-50 text-emerald-600 border-emerald-100'
-                            : status === 'rejected'
-                              ? 'bg-red-50 text-red-600 border-red-100'
-                              : 'bg-amber-50 text-amber-600 border-amber-100';
-                    const label =
-                        status === 'verified'
-                            ? 'Lulus'
-                            : status === 'rejected'
-                              ? 'Ditolak'
-                              : 'Pending';
+                    const isVerified = status === 'verified';
+                    const isRejected = status === 'rejected';
                     return (
                         <span
-                            className={`px-2.5 py-1 rounded-sm border text-[10px] font-black uppercase tracking-widest ${cls}`}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm border text-[11px] font-semibold ${
+                                isVerified
+                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                    : isRejected
+                                      ? 'bg-red-50 text-red-700 border-red-200'
+                                      : 'bg-amber-50 text-amber-700 border-amber-200'
+                            }`}
                         >
-                            {label}
+                            <span
+                                className={`size-1.5 rounded-full ${
+                                    isVerified
+                                        ? 'bg-emerald-500'
+                                        : isRejected
+                                          ? 'bg-red-500'
+                                          : 'bg-amber-500'
+                                }`}
+                            />
+                            {isVerified ? 'Lulus' : isRejected ? 'Ditolak' : 'Pending'}
                         </span>
                     );
                 },
@@ -98,17 +110,17 @@ export default function Index({ registrations = [] }) {
                 enableSorting: false,
                 meta: { align: 'right' },
                 cell: ({ row }) => (
-                    <div className="flex items-center justify-end gap-2">
+                    <div className="flex items-center justify-end gap-1">
                         <Link
                             href={`/admin/registrations/${row.original.id}`}
-                            className="p-2 text-slate-400 hover:text-green-900 hover:bg-green-50 rounded-sm transition-all"
-                            title="Detail & Verifikasi"
+                            className="p-1.5 text-slate-400 hover:text-emerald-700 hover:bg-emerald-50 rounded-sm transition-colors"
+                            title="Lihat Detail"
                         >
                             <Eye className="w-4 h-4" />
                         </Link>
                         <Link
                             href={`/admin/registrations/${row.original.id}`}
-                            className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-sm transition-all"
+                            className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-sm transition-colors"
                             title="Verifikasi"
                         >
                             <CheckSquare className="w-4 h-4" />
@@ -121,52 +133,45 @@ export default function Index({ registrations = [] }) {
     );
 
     return (
-        <AdminLayout title="Manajemen Pendaftaran" breadcrumbs={[{ label: 'Pendaftaran' }]}>
-            <div className="space-y-6">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-sm border border-slate-100 shadow-sm">
-                    <div>
-                        <h2 className="text-xl font-black text-green-950 uppercase tracking-tight">
-                            Daftar Calon Siswa
-                        </h2>
-                        <p className="text-xs text-slate-500 mt-1 font-medium">
-                            Total {registrations.length} pendaftar masuk ke dalam sistem.
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <a
-                            href="/admin/registrations/export-pdf"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-sm font-bold text-xs hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-600/20"
-                        >
-                            <FileText className="w-4 h-4" />
-                            EKSPOR PDF
-                        </a>
-                    </div>
-                </div>
-
-                <DataTable
-                    data={filteredData}
-                    columns={columns}
-                    searchPlaceholder="Cari nama, NISN, NIK, atau sekolah..."
-                    controlledGlobalFilter={search}
-                    onGlobalFilterChange={(val) => dispatch(setRegistrationsSearch(val))}
-                    emptyTitle="Belum ada pendaftar"
-                    emptyDescription="Belum ada data calon siswa yang sesuai dengan filter."
-                    toolbarExtra={
+        <AdminLayout title="Data Pendaftar Siswa" breadcrumbs={[{ label: 'Pendaftaran' }]}>
+            <DataTable
+                title="Daftar Calon Siswa"
+                subtitle="Klik ikon mata pada baris untuk membuka rincian biodata & berkas pendaftar"
+                unitLabel="Siswa"
+                data={filteredData}
+                columns={columns}
+                searchPlaceholder="Cari nama siswa, NISN, atau asal sekolah..."
+                controlledGlobalFilter={search}
+                onGlobalFilterChange={(val) => dispatch(setRegistrationsSearch(val))}
+                emptyTitle="Belum ada pendaftar"
+                emptyDescription="Belum ada data calon siswa yang sesuai dengan filter."
+                headerRight={
+                    <a
+                        href="/admin/registrations/export-pdf"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-sm font-semibold text-xs transition-colors"
+                    >
+                        <FileText className="w-3.5 h-3.5" />
+                        Ekspor PDF
+                    </a>
+                }
+                toolbarExtra={
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-slate-200 bg-white text-xs">
+                        <span className="text-slate-400 font-medium">Status:</span>
                         <select
                             value={statusFilter}
                             onChange={(e) => dispatch(setRegistrationsStatus(e.target.value))}
-                            className="px-3 py-2 text-xs font-bold text-slate-600 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-green-800"
+                            className="font-semibold text-slate-700 bg-transparent focus:outline-none cursor-pointer"
                         >
                             <option value="all">Semua Status</option>
                             <option value="pending">Pending</option>
-                            <option value="verified">Lulus / Verified</option>
+                            <option value="verified">Lulus</option>
                             <option value="rejected">Ditolak</option>
                         </select>
-                    }
-                />
-            </div>
+                    </div>
+                }
+            />
         </AdminLayout>
     );
 }

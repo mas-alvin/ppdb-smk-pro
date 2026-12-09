@@ -129,14 +129,14 @@ export default function Show({ registration, documentTypes = {} }) {
                                     <button
                                         type="button"
                                         onClick={handleApproveRegistration}
-                                        className="w-full sm:w-auto justify-center px-4 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-green-950 font-black text-xs sm:text-sm rounded-lg transition-all shadow-lg shadow-yellow-500/20 flex items-center gap-2 active:scale-95"
+                                        className="w-full sm:w-auto justify-center px-4 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-green-950 font-black text-xs sm:text-sm rounded-sm transition-all shadow-lg shadow-yellow-500/20 flex items-center gap-2 active:scale-95"
                                     >
                                         <CheckCircle className="w-4 h-4" /> TERIMA PENDAFTARAN
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setRejectModalOpen(true)}
-                                        className="w-full sm:w-auto justify-center px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black text-xs sm:text-sm rounded-lg transition-all shadow-lg shadow-red-600/20 flex items-center gap-2 active:scale-95"
+                                        className="w-full sm:w-auto justify-center px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black text-xs sm:text-sm rounded-sm transition-all shadow-lg shadow-red-600/20 flex items-center gap-2 active:scale-95"
                                     >
                                         <XCircle className="w-4 h-4" /> TOLAK PENDAFTARAN
                                     </button>
@@ -147,7 +147,7 @@ export default function Show({ registration, documentTypes = {} }) {
                                 <button
                                     type="button"
                                     onClick={handlePromote}
-                                    className="w-full sm:w-auto justify-center px-4 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-green-950 font-black text-xs sm:text-sm rounded-lg transition-all shadow-lg shadow-yellow-500/20 flex items-center gap-2 active:scale-95"
+                                    className="w-full sm:w-auto justify-center px-4 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-green-950 font-black text-xs sm:text-sm rounded-sm transition-all shadow-lg shadow-yellow-500/20 flex items-center gap-2 active:scale-95"
                                 >
                                     <RefreshCw className="w-4 h-4" /> SINKRONKAN KE DATA CENTER
                                 </button>
@@ -515,7 +515,7 @@ export default function Show({ registration, documentTypes = {} }) {
                     onClick={() => setRejectModalOpen(false)}
                 >
                     <div
-                        className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-red-100 mx-auto"
+                        className="bg-white rounded-sm shadow-2xl w-full max-w-md overflow-hidden border border-red-100 mx-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="px-5 py-4 border-b border-red-50 bg-red-50/50 flex items-center justify-between">
@@ -539,7 +539,7 @@ export default function Show({ registration, documentTypes = {} }) {
                                 </strong>
                                 ?
                             </p>
-                            <p className="text-xs text-red-500 bg-red-50 p-3 rounded-lg font-medium">
+                            <p className="text-xs text-red-500 bg-red-50 p-3 rounded-sm font-medium">
                                 Calon siswa yang ditolak hanya akan disimpan sebagai riwayat di sistem PPDB dan tidak akan disinkronkan ke Data Center.
                             </p>
                         </div>
@@ -555,7 +555,7 @@ export default function Show({ registration, documentTypes = {} }) {
                             <button
                                 type="button"
                                 onClick={handleRejectRegistration}
-                                className="px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black text-xs rounded-lg uppercase tracking-wider transition-all shadow-md"
+                                className="px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black text-xs rounded-sm uppercase tracking-wider transition-all shadow-md"
                             >
                                 YA, TOLAK PENDAFTARAN
                             </button>

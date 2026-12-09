@@ -50,7 +50,7 @@ export default function Form({ jurusan = null }) {
                     </p>
                 </div>
 
-                <div className="bg-white rounded-lg border border-slate-100 shadow-sm p-8">
+                <div className="bg-white rounded-sm border border-slate-200/90 shadow-xs p-8">
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <FormInput
@@ -103,13 +103,13 @@ export default function Form({ jurusan = null }) {
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="px-8 py-3 bg-emerald-900 text-white font-black rounded-lg shadow-xl shadow-emerald-900/20 hover:bg-emerald-800 transition-all disabled:opacity-60"
+                                className="px-8 py-3 bg-emerald-900 text-white font-black rounded-sm shadow-xl shadow-emerald-900/20 hover:bg-emerald-800 transition-all disabled:opacity-60"
                             >
                                 {isEdit ? 'SIMPAN PERUBAHAN' : 'SIMPAN JURUSAN'}
                             </button>
                             <Link
                                 href="/admin/jurusan"
-                                className="px-8 py-3 bg-slate-100 text-slate-600 font-black rounded-lg hover:bg-slate-200 transition-all"
+                                className="px-8 py-3 bg-slate-100 text-slate-600 font-black rounded-sm hover:bg-slate-200 transition-all"
                             >
                                 BATAL
                             </Link>

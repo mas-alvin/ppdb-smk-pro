@@ -79,7 +79,7 @@ export default function Index({ settings = {} }) {
                 </p>
             </div>
 
-            <div className="bg-white rounded-lg border border-slate-100 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-sm border border-slate-200/90 shadow-xs overflow-hidden">
                 <div className="border-b border-slate-100 flex overflow-x-auto bg-slate-50/50">
                     {TABS.map((t) => (
                         <button
@@ -174,7 +174,7 @@ export default function Index({ settings = {} }) {
                                     <button
                                         type="submit"
                                         disabled={generalForm.processing}
-                                        className="px-8 py-3 rounded-lg bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 transition-all shadow-xl shadow-green-900/20 disabled:opacity-60"
+                                        className="px-8 py-3 rounded-sm bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 transition-all shadow-xl shadow-green-900/20 disabled:opacity-60"
                                     >
                                         {generalForm.processing
                                             ? 'MENYIMPAN...'
@@ -196,7 +196,7 @@ export default function Index({ settings = {} }) {
                             </p>
 
                             <form onSubmit={handleUploadBrochure} className="space-y-6 max-w-xl">
-                                <div className="p-8 rounded-xl border-2 border-dashed border-slate-200 hover:border-green-800 transition-colors flex flex-col items-center justify-center bg-slate-50 text-center relative group">
+                                <div className="p-8 rounded-sm border-2 border-dashed border-slate-200 hover:border-green-800 transition-colors flex flex-col items-center justify-center bg-slate-50 text-center relative group">
                                     <FileUp className="w-10 h-10 text-slate-400 group-hover:text-green-800 transition-colors mb-3" />
                                     <span className="text-sm font-bold text-slate-700">
                                         Pilih berkas brosur pendaftaran
@@ -214,7 +214,7 @@ export default function Index({ settings = {} }) {
                                     />
 
                                     {brochureForm.data.brochure && (
-                                        <div className="mt-4 px-4 py-2 bg-green-50 text-green-900 rounded-lg text-xs font-bold border border-green-100 flex items-center gap-2">
+                                        <div className="mt-4 px-4 py-2 bg-green-50 text-green-900 rounded-sm text-xs font-bold border border-green-100 flex items-center gap-2">
                                             <CheckCircle className="w-4 h-4" />
                                             <span>{brochureForm.data.brochure.name}</span>
                                         </div>
@@ -222,9 +222,9 @@ export default function Index({ settings = {} }) {
                                 </div>
 
                                 {settings.school_brochure && settings.brochure_url && (
-                                    <div className="p-4 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+                                    <div className="p-4 bg-slate-50 rounded-sm border border-slate-200 flex items-center justify-between">
                                         <div className="flex items-center gap-3">
-                                            <div className="size-10 bg-green-900/10 rounded-lg flex items-center justify-center text-green-900">
+                                            <div className="size-10 bg-green-900/10 rounded-sm flex items-center justify-center text-green-900">
                                                 <FileCheck className="w-5 h-5" />
                                             </div>
                                             <div>
@@ -260,7 +260,7 @@ export default function Index({ settings = {} }) {
                                 <button
                                     type="submit"
                                     disabled={brochureForm.processing}
-                                    className="px-8 py-3 rounded-lg bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all disabled:opacity-60"
+                                    className="px-8 py-3 rounded-sm bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all disabled:opacity-60"
                                 >
                                     {brochureForm.processing ? 'MENGUNGGAH...' : 'UNGGAH BROSUR'}
                                 </button>
@@ -299,7 +299,7 @@ export default function Index({ settings = {} }) {
                             <button
                                 type="button"
                                 onClick={() => toast.success('Daftar dokumen diperbarui.')}
-                                className="mt-6 px-8 py-3 rounded-lg bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all"
+                                className="mt-6 px-8 py-3 rounded-sm bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all"
                             >
                                 SIMPAN DAFTAR
                             </button>
@@ -336,7 +336,7 @@ export default function Index({ settings = {} }) {
                                 </label>
                                 <button
                                     type="submit"
-                                    className="px-8 py-3 rounded-lg bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all"
+                                    className="px-8 py-3 rounded-sm bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all"
                                 >
                                     SIMPAN PREFERENSI
                                 </button>
@@ -354,7 +354,7 @@ export default function Index({ settings = {} }) {
                             <button
                                 type="button"
                                 onClick={() => toast.warning('Panel keamanan lanjutan belum terhubung.')}
-                                className="px-4 py-2 rounded-lg border border-gray-200 text-sm font-semibold text-gray-700 hover:bg-slate-50"
+                                className="px-4 py-2 rounded-sm border border-gray-200 text-sm font-semibold text-gray-700 hover:bg-slate-50"
                             >
                                 Buka konfigurasi lanjutan
                             </button>

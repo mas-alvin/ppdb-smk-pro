@@ -76,13 +76,13 @@ export default function Index({ stages = [] }) {
                     <button
                         type="button"
                         onClick={openAdd}
-                        className="px-6 py-3 bg-green-900 text-white text-xs font-black uppercase tracking-widest rounded-lg hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all flex items-center gap-2"
+                        className="px-4 py-2 bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider rounded-sm hover:bg-emerald-900 transition-all flex items-center gap-2"
                     >
                         <Plus className="w-4 h-4" /> TAMBAH ALUR
                     </button>
                 </div>
 
-                <div className="bg-white rounded-lg border border-slate-100 shadow-sm overflow-hidden">
+                <div className="bg-white rounded-sm border border-slate-200/90 shadow-xs overflow-hidden">
                     <div className="px-6 py-4 border-b border-slate-50 bg-slate-50/50">
                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
                             Urutan Pipeline PPDB
@@ -95,9 +95,9 @@ export default function Index({ stages = [] }) {
                                 className="p-6 flex flex-col md:flex-row md:items-center gap-6 hover:bg-slate-50/30 transition-colors group"
                             >
                                 <div
-                                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border-2 transition-all duration-300 font-black text-sm ${
+                                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border-2 transition-all duration-200 font-black text-sm ${
                                         stage.is_active
-                                            ? 'border-green-900 bg-green-900 text-white shadow-lg shadow-green-900/20 scale-105'
+                                            ? 'border-emerald-800 bg-emerald-800 text-white'
                                             : 'border-slate-200 text-slate-400 group-hover:border-slate-300'
                                     }`}
                                 >
@@ -128,7 +128,7 @@ export default function Index({ stages = [] }) {
                                             type="checkbox"
                                             checked={stage.is_active}
                                             onChange={() => handleToggle(stage.id)}
-                                            className="rounded-lg border-slate-300 text-green-900 focus:ring-green-900"
+                                            className="rounded-sm border-slate-300 text-green-900 focus:ring-green-900"
                                         />
                                         <span className="uppercase tracking-widest text-[10px]">
                                             {stage.is_active ? 'AKTIF' : 'NONAKTIF'}
@@ -137,7 +137,7 @@ export default function Index({ stages = [] }) {
                                     <button
                                         type="button"
                                         onClick={() => openEdit(stage)}
-                                        className="px-4 py-2 text-[10px] font-black text-slate-500 border border-slate-200 rounded-lg hover:bg-slate-50 hover:text-green-950 transition-all uppercase tracking-widest"
+                                        className="px-4 py-2 text-[10px] font-black text-slate-500 border border-slate-200 rounded-sm hover:bg-slate-50 hover:text-green-950 transition-all uppercase tracking-widest"
                                     >
                                         KONFIGURASI
                                     </button>
@@ -154,7 +154,7 @@ export default function Index({ stages = [] }) {
                     onClick={() => setAlurOpen(false)}
                 >
                     <div
-                        className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100"
+                        className="bg-white rounded-sm shadow-2xl w-full max-w-md overflow-hidden border border-slate-100"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="px-6 py-4 border-b border-slate-50 bg-slate-50/50 flex items-center justify-between">
@@ -223,14 +223,14 @@ export default function Index({ stages = [] }) {
                                 <button
                                     type="button"
                                     onClick={() => setAlurOpen(false)}
-                                    className="px-6 py-2.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-black uppercase tracking-widest hover:bg-slate-200 transition-all"
+                                    className="px-6 py-2.5 rounded-sm bg-slate-100 text-slate-600 text-xs font-black uppercase tracking-widest hover:bg-slate-200 transition-all"
                                 >
                                     BATAL
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="px-8 py-2.5 rounded-lg bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all disabled:opacity-60"
+                                    className="px-8 py-2.5 rounded-sm bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all disabled:opacity-60"
                                 >
                                     {isEdit ? 'SIMPAN' : 'TAMBAH'}
                                 </button>

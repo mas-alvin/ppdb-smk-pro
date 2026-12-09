@@ -23,7 +23,7 @@ export default function Index({ activities = [] }) {
                 accessorKey: 'time',
                 header: 'Waktu',
                 cell: ({ row }) => (
-                    <span className="text-xs font-bold text-slate-500 tabular-nums">
+                    <span className="text-xs font-medium text-slate-500 tabular-nums">
                         {row.original.time}
                     </span>
                 ),
@@ -32,14 +32,14 @@ export default function Index({ activities = [] }) {
                 accessorKey: 'activity',
                 header: 'Aktivitas',
                 cell: ({ row }) => (
-                    <span className="text-sm font-bold text-green-950">{row.original.activity}</span>
+                    <span className="text-xs font-bold text-slate-800">{row.original.activity}</span>
                 ),
             },
             {
                 accessorKey: 'actor',
                 header: 'Pelaku',
                 cell: ({ row }) => (
-                    <span className="text-xs font-bold text-slate-700 uppercase">
+                    <span className="text-xs font-semibold text-slate-700">
                         {row.original.actor}
                     </span>
                 ),
@@ -49,10 +49,10 @@ export default function Index({ activities = [] }) {
                 header: 'Meta',
                 cell: ({ row }) => (
                     <span
-                        className={`px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-wider ${
+                        className={`px-2 py-0.5 rounded-sm border text-[10px] font-bold uppercase ${
                             row.original.level === 'warning'
-                                ? 'bg-amber-50 text-amber-700'
-                                : 'bg-slate-100 text-slate-600'
+                                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                : 'bg-slate-50 text-slate-600 border-slate-200'
                         }`}
                     >
                         {row.original.meta}
@@ -65,37 +65,32 @@ export default function Index({ activities = [] }) {
 
     return (
         <AdminLayout title="Riwayat Sistem" breadcrumbs={[{ label: 'Riwayat' }]}>
-            <div className="space-y-6">
-                <div>
-                    <h2 className="text-2xl font-black text-green-950 uppercase tracking-tight">
-                        Audit &amp; Riwayat Aktivitas
-                    </h2>
-                    <p className="text-sm text-slate-500 mt-1 max-w-2xl">
-                        Pantau jejak audit dan rekaman aktivitas sistem untuk memastikan transparansi dan keamanan operasional PPDB.
-                    </p>
-                </div>
-
-                <DataTable
-                    data={filtered}
-                    columns={columns}
-                    searchPlaceholder="Cari aktivitas atau pelaku..."
-                    controlledGlobalFilter={search}
-                    onGlobalFilterChange={(val) => dispatch(setActivitySearch(val))}
-                    emptyTitle="Log kosong"
-                    emptyDescription="Belum ada rekaman aktivitas sistem."
-                    toolbarExtra={
+            <DataTable
+                title="Audit & Riwayat Aktivitas"
+                subtitle="Pantau jejak audit dan rekaman aktivitas sistem PPDB"
+                unitLabel="Log"
+                data={filtered}
+                columns={columns}
+                searchPlaceholder="Cari aktivitas atau pelaku..."
+                controlledGlobalFilter={search}
+                onGlobalFilterChange={(val) => dispatch(setActivitySearch(val))}
+                emptyTitle="Log kosong"
+                emptyDescription="Belum ada rekaman aktivitas sistem."
+                toolbarExtra={
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-slate-200 bg-white text-xs">
+                        <span className="text-slate-400 font-medium">Level:</span>
                         <select
                             value={levelFilter}
                             onChange={(e) => dispatch(setActivityLevel(e.target.value))}
-                            className="px-3 py-2 text-xs font-bold text-slate-600 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-green-800"
+                            className="font-semibold text-slate-700 bg-transparent focus:outline-none cursor-pointer"
                         >
                             <option value="all">Semua Level</option>
                             <option value="info">Info</option>
                             <option value="warning">Peringatan</option>
                         </select>
-                    }
-                />
-            </div>
+                    </div>
+                }
+            />
         </AdminLayout>
     );
 }

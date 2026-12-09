@@ -73,7 +73,7 @@ export default function Index({ jurusans = [] }) {
                 accessorKey: 'kode_jurusan',
                 header: 'Kode',
                 cell: ({ row }) => (
-                    <span className="font-black text-emerald-900 bg-emerald-50 px-2.5 py-1 rounded text-xs">
+                    <span className="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-sm text-[11px]">
                         {row.original.kode_jurusan}
                     </span>
                 ),
@@ -83,8 +83,8 @@ export default function Index({ jurusans = [] }) {
                 header: 'Nama Jurusan',
                 cell: ({ row }) => (
                     <div>
-                        <div className="font-bold text-slate-800">{row.original.nama_jurusan}</div>
-                        <div className="text-xs text-slate-400 mt-1 line-clamp-1">
+                        <div className="font-bold text-slate-800 text-xs">{row.original.nama_jurusan}</div>
+                        <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">
                             {row.original.deskripsi || 'Tidak ada deskripsi'}
                         </div>
                     </div>
@@ -95,12 +95,17 @@ export default function Index({ jurusans = [] }) {
                 header: 'Status',
                 cell: ({ row }) => (
                     <span
-                        className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm border text-[11px] font-semibold ${
                             row.original.is_active
-                                ? 'bg-emerald-100 text-emerald-800'
-                                : 'bg-slate-100 text-slate-500'
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-slate-100 text-slate-500 border-slate-200'
                         }`}
                     >
+                        <span
+                            className={`size-1.5 rounded-full ${
+                                row.original.is_active ? 'bg-emerald-500' : 'bg-slate-400'
+                            }`}
+                        />
                         {row.original.is_active ? 'Aktif' : 'Non-Aktif'}
                     </span>
                 ),
@@ -111,11 +116,11 @@ export default function Index({ jurusans = [] }) {
                 enableSorting: false,
                 meta: { align: 'right' },
                 cell: ({ row }) => (
-                    <div className="flex items-center justify-end gap-2">
+                    <div className="flex items-center justify-end gap-1">
                         <button
                             type="button"
                             onClick={() => openEdit(row.original)}
-                            className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
+                            className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-sm transition-colors"
                             title="Edit"
                         >
                             <Edit3 className="w-4 h-4" />
@@ -123,7 +128,7 @@ export default function Index({ jurusans = [] }) {
                         <button
                             type="button"
                             onClick={() => setDeleteTarget(row.original)}
-                            className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                            className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-sm transition-colors"
                             title="Hapus"
                         >
                             <Trash2 className="w-4 h-4" />
@@ -136,45 +141,39 @@ export default function Index({ jurusans = [] }) {
     );
 
     return (
-        <AdminLayout title="Kelola Jurusan" breadcrumbs={[{ label: 'Jurusan' }]}>
-            <div className="space-y-6">
-                <div className="flex flex-wrap justify-between items-center gap-4">
-                    <div>
-                        <h2 className="text-2xl font-black text-green-950">Daftar Jurusan</h2>
-                        <p className="text-slate-500 text-sm">
-                            Kelola kompetensi keahlian yang tersedia untuk pendaftaran.
-                        </p>
-                    </div>
+        <AdminLayout title="Manajemen Jurusan" breadcrumbs={[{ label: 'Jurusan' }]}>
+            <DataTable
+                title="Daftar Kompetensi Keahlian (Jurusan)"
+                subtitle="Kelola kompetensi keahlian yang tersedia untuk pendaftaran PPDB"
+                unitLabel="Jurusan"
+                data={jurusans}
+                columns={columns}
+                searchPlaceholder="Cari nama atau kode jurusan..."
+                emptyTitle="Belum ada data jurusan"
+                emptyDescription="Tambahkan jurusan baru untuk memulai."
+                headerRight={
                     <button
                         type="button"
                         onClick={openCreate}
-                        className="px-6 py-3 bg-emerald-900 text-white font-black rounded-lg shadow-xl shadow-emerald-900/20 hover:bg-emerald-800 transition-all flex items-center gap-2 text-xs uppercase tracking-widest"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-sm text-xs transition-colors"
                     >
-                        <Plus className="w-4 h-4" />
-                        TAMBAH JURUSAN
+                        <Plus className="w-3.5 h-3.5" />
+                        Tambah Jurusan
                     </button>
-                </div>
-
-                <DataTable
-                    data={jurusans}
-                    columns={columns}
-                    searchPlaceholder="Cari nama atau kode jurusan..."
-                    emptyTitle="Belum ada data jurusan"
-                    emptyDescription="Tambahkan jurusan baru untuk memulai."
-                />
-            </div>
+                }
+            />
 
             {modalOpen && (
                 <div
-                    className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-green-950/20 backdrop-blur-sm"
+                    className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
                     onClick={() => setModalOpen(false)}
                 >
                     <div
-                        className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-100"
+                        className="bg-white rounded-sm shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="px-6 py-4 border-b border-slate-50 bg-slate-50/50 flex items-center justify-between">
-                            <h3 className="text-sm font-black text-green-950 uppercase tracking-widest">
+                        <div className="px-6 py-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+                            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
                                 {isEdit ? 'Ubah Informasi Jurusan' : 'Tambah Jurusan Baru'}
                             </h3>
                             <button
@@ -227,20 +226,20 @@ export default function Index({ jurusans = [] }) {
                                 required
                             />
 
-                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                            <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-100">
                                 <button
                                     type="button"
                                     onClick={() => setModalOpen(false)}
-                                    className="px-6 py-2.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-black uppercase tracking-widest hover:bg-slate-200 transition-all"
+                                    className="px-5 py-2 rounded-sm bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition-all"
                                 >
-                                    BATAL
+                                    Batal
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="px-8 py-2.5 rounded-lg bg-green-900 text-white text-xs font-black uppercase tracking-widest hover:bg-green-800 shadow-xl shadow-green-900/20 transition-all disabled:opacity-60"
+                                    className="px-6 py-2 rounded-sm bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 transition-all disabled:opacity-60"
                                 >
-                                    {isEdit ? 'SIMPAN PERUBAHAN' : 'TAMBAHKAN'}
+                                    {isEdit ? 'Simpan Perubahan' : 'Tambahkan'}
                                 </button>
                             </div>
                         </form>
