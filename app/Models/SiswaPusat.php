@@ -6,17 +6,26 @@ use Illuminate\Database\Eloquent\Model;
 
 class SiswaPusat extends Model
 {
-    // Paksa model ini menggunakan koneksi 'datacenter' dari config/database.php
     protected $connection = 'datacenter';
-    
-    // Sesuaikan dengan nama tabel siswa yang ada di database Data Center Anda
-    protected $table = 'students'; 
 
-    // Daftarkan field apa saja yang wajib diisi di database Data Center
+    protected $table = 'students';
+
     protected $fillable = [
+        'person_id',
+        'nipd',
         'nisn',
-        'nama_lengkap',
-        'email',
-        // ... tambahkan field lain sesuai kebutuhan database pusat Anda
+        'transportation_id',
+        'distance_to_school_km',
+        'skhun',
+        'un_participant_number',
+        'diploma_serial_number',
+        'is_kps_recipient',
+        'kps_number',
+        'is_kip_recipient',
+        'kip_number',
+        'kip_name',
+        'kks_number',
+        'is_pip_eligible',
+        'pip_reason_id',
     ];
 }
