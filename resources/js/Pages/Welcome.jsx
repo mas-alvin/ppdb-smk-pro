@@ -211,7 +211,7 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
                                     <div
                                         key={`${partner.slug}-${idx}`}
                                         aria-hidden={idx >= PARTNER_LOGOS.length}
-                                        className="flex items-center gap-2.5 px-6 sm:px-9 shrink-0 select-none opacity-85 hover:opacity-100 transition-opacity duration-200"
+                                        className="flex items-center gap-2.5 px-6 sm:px-9 shrink-0 select-none opacity-85 hover:opacity-100 transition-opacity duration-500"
                                         title={partner.name}
                                     >
                                         <img
