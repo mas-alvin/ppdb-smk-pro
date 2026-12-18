@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'smk' => [
+        'enabled' => env('SMK_SYNC_ENABLED', true),
+        'sync_url' => env('SMK_SYNC_URL', 'http://nginx:5253/api/datacenter/sync'),
+        'secret' => env('DATACENTER_SYNC_SECRET', 'simponi-datacenter-sync-2026'),
+    ],
+
 ];

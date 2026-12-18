@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Models\Registration;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class PromoteStudentService
@@ -31,7 +33,9 @@ class PromoteStudentService
         $dc = DB::connection('datacenter');
         $this->loadReferences($dc);
 
-        $dc->transaction(function () use ($dc, $registration) {
+        $promotedPayload = null;
+
+        $dc->transaction(function () use ($dc, $registration, &$promotedPayload) {
             $now = now();
 
             $pasfotoDoc = DB::table('student_documents')
@@ -388,7 +392,61 @@ class PromoteStudentService
                 'is_synced_to_datacenter' => true,
                 'datacenter_student_id' => (string) $studentId,
             ]);
+
+            $promotedPayload = [
+                'central_person_id' => (int) $personId,
+                'person_type' => 'STUDENT',
+                'full_name' => trim((string) $registration->nama_lengkap),
+                'gender' => $registration->jenis_kelamin === 'P' ? 'P' : 'L',
+                'identity_number' => $registration->nisn ?: $registration->nik,
+                'phone' => $registration->no_hp,
+                'guardian_phone' => $registration->no_hp,
+                'email' => $registration->email,
+                'address' => $registration->alamat,
+                'birth_place' => $registration->tempat_lahir,
+                'birth_date' => $registration->tanggal_lahir,
+                'religion' => $registration->agama,
+                'entry_year' => (int) $now->year,
+                'guardian_name' => $registration->ayah_nama ?: ($registration->ibu_nama ?: $registration->wali_nama),
+                'unit_placement' => $registration->jenis_kelamin === 'P' ? 'Putri' : 'Putra',
+                'status' => 'ACTIVE',
+                'notes' => $majorName ? "Diterima PPDB - Jurusan: {$majorName}" : 'Diterima PPDB',
+            ];
         });
+
+        if ($promotedPayload !== null) {
+            $this->pushToSmkPro($promotedPayload);
+        }
+    }
+
+    private function pushToSmkPro(array $payload): void
+    {
+        if (! config('services.smk.enabled', true)) {
+            return;
+        }
+
+        $baseUrl = rtrim((string) config('services.smk.sync_url'), '/');
+        $secret = (string) config('services.smk.secret');
+
+        if ($baseUrl === '' || $secret === '') {
+            return;
+        }
+
+        try {
+            $response = Http::timeout(5)
+                ->withHeaders(['X-Datacenter-Secret' => $secret])
+                ->post($baseUrl.'/person', $payload);
+
+            if (! $response->successful()) {
+                Log::warning('PromoteStudentService gagal sinkron ke SMK Pro', [
+                    'status' => $response->status(),
+                    'body' => $response->body(),
+                    'central_person_id' => $payload['central_person_id'] ?? null,
+                ]);
+            }
+        } catch (\Throwable $e) {
+            Log::warning('PromoteStudentService gagal terhubung ke SMK Pro: '.$e->getMessage());
+        }
     }
 
     private function loadReferences($dc): void
