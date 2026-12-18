@@ -43,11 +43,9 @@ export default function StatCard({
 
     return (
         <div
-            className={`bg-white rounded-sm border border-slate-200/90 p-3 shadow-xs hover:shadow-md transition-all ${className}`}
+            className={`bg-white rounded-sm border border-slate-200/90 border-l-[3px] ${style.borderLeft} p-4 shadow-xs hover:shadow-md transition-all overflow-hidden ${className}`}
         >
-            <div
-                className={`border-l-4 ${style.borderLeft} pl-3.5 pr-1 py-0.5 flex items-center gap-3.5`}
-            >
+            <div className="flex items-center gap-3.5">
                 <div
                     className={`size-10 rounded-sm flex items-center justify-center shrink-0 ${style.iconBox}`}
                 >

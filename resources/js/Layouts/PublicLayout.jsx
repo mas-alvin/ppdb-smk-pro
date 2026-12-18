@@ -2,13 +2,20 @@ import React from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Camera, Heart, PlaySquare } from 'lucide-react';
 import FlashToastListener from '../components/FlashToastListener';
-import PublicNavbar from '../components/PublicNavbar';
+import PublicNavbar, { PUBLIC_MENU_ITEMS } from '../components/PublicNavbar';
+import MobileBottomNav from '../components/MobileBottomNav';
 
 export default function PublicLayout({ title = "PPDB SMK Al-Mujtama'", children }) {
     const { auth, currentYear } = usePage().props;
+    const currentUrl = usePage().url;
+
+    const isMenuActive = (href) => {
+        if (href === '/') return currentUrl === '/';
+        return currentUrl.startsWith(href);
+    };
 
     return (
-        <div className="font-[family-name:var(--font-landing)] bg-white text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
+        <div className="font-[family-name:var(--font-landing)] bg-white text-slate-800 min-h-screen flex flex-col overflow-x-clip">
             <Head title={title} />
             <FlashToastListener />
 
@@ -18,7 +25,7 @@ export default function PublicLayout({ title = "PPDB SMK Al-Mujtama'", children 
             <main className="flex-1">{children}</main>
 
             {/* Footer (seragam dengan Welcome.jsx) */}
-            <footer className="bg-green-950 text-white border-t border-green-900">
+            <footer className="bg-green-950 text-white border-t border-green-900 pb-24 lg:pb-0">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
                     <div className="sm:col-span-2">
                         <div className="flex items-center gap-2.5 mb-3">
@@ -133,6 +140,8 @@ export default function PublicLayout({ title = "PPDB SMK Al-Mujtama'", children 
                     </p>
                 </div>
             </footer>
+
+            <MobileBottomNav items={PUBLIC_MENU_ITEMS} isActive={isMenuActive} />
         </div>
     );
 }

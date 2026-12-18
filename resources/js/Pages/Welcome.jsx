@@ -16,7 +16,8 @@ import {
     Users,
 } from 'lucide-react';
 import FlashToastListener from '../components/FlashToastListener';
-import PublicNavbar from '../components/PublicNavbar';
+import PublicNavbar, { PUBLIC_MENU_ITEMS } from '../components/PublicNavbar';
+import MobileBottomNav from '../components/MobileBottomNav';
 
 const DEFAULT_JURUSAN = [
     'Pengembangan Perangkat Lunak & Gim (PPLG)',
@@ -40,6 +41,27 @@ const FEATURED_MAJORS = [
     },
 ];
 
+const PARTNER_LOGOS = [
+    { name: 'Cisco', slug: 'cisco' },
+    { name: 'MikroTik', slug: 'mikrotik' },
+    { name: 'Google', slug: 'google' },
+    { name: 'Intel', slug: 'intel' },
+    { name: 'HP', slug: 'hp' },
+    { name: 'Lenovo', slug: 'lenovo' },
+    { name: 'ASUS', slug: 'asus' },
+    { name: 'Dell', slug: 'dell' },
+    { name: 'Samsung', slug: 'samsung' },
+    { name: 'Acer', slug: 'acer' },
+    { name: 'Red Hat', slug: 'redhat' },
+    { name: 'NVIDIA', slug: 'nvidia' },
+    { name: 'Gojek', slug: 'gojek' },
+    { name: 'Shopee', slug: 'shopee' },
+    { name: 'GitHub', slug: 'github' },
+    { name: 'Figma', slug: 'figma' },
+    { name: 'Unity', slug: 'unity' },
+    { name: 'Docker', slug: 'docker' },
+];
+
 export default function Welcome({ jurusans = [], activeWave = null }) {
     const { auth, appSettings, currentYear } = usePage().props;
     const isLoggedIn = Boolean(auth?.user);
@@ -54,8 +76,14 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
     const jurusanList =
         jurusans.length > 0 ? jurusans.map((j) => j.nama_jurusan) : DEFAULT_JURUSAN;
 
+    const currentUrl = usePage().url;
+    const isMenuActive = (href) => {
+        if (href === '/') return currentUrl === '/';
+        return currentUrl.startsWith(href);
+    };
+
     return (
-        <div className="font-[family-name:var(--font-landing)] min-h-screen bg-white text-slate-800 overflow-x-hidden">
+        <div className="font-[family-name:var(--font-landing)] min-h-screen bg-white text-slate-800 overflow-x-clip">
             <Head title="PPDB SMK Al-Mujtama' | Penerimaan Peserta Didik Baru" />
             <FlashToastListener />
 
@@ -167,73 +195,39 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
                             </span>
                         </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-                            {/* Partner 1: Telkom Indonesia */}
-                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
-                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                                    <circle cx="18" cy="18" r="16" fill="#FEE2E2" />
-                                    <path d="M12 13h12l-2 4h-4v8h-4v-8h-4l2-4z" fill="#DC2626" />
-                                    <circle cx="25" cy="12" r="2.5" fill="#991B1B" />
-                                </svg>
-                                <span className="text-xs font-extrabold text-slate-700 text-center">
-                                    Telkom Indonesia
-                                </span>
-                            </div>
+                        <div className="relative overflow-hidden py-3">
+                            {/* Soft edge fade masks */}
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent"
+                            />
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent"
+                            />
 
-                            {/* Partner 2: MikroTik Academy */}
-                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
-                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                                    <rect x="4" y="6" width="28" height="24" rx="6" fill="#DCFCE7" />
-                                    <path d="M11 23V13l7 5 7-5v10" stroke="#15803D" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                                <span className="text-xs font-extrabold text-slate-700 text-center">
-                                    MikroTik Academy
-                                </span>
-                            </div>
-
-                            {/* Partner 3: Axioo Class */}
-                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
-                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                                    <rect x="4" y="6" width="28" height="24" rx="6" fill="#DBEAFE" />
-                                    <path d="M18 10l8 16h-4l-4-8-4 8h-4l8-16z" fill="#1D4ED8" />
-                                </svg>
-                                <span className="text-xs font-extrabold text-slate-700 text-center">
-                                    Axioo Class
-                                </span>
-                            </div>
-
-                            {/* Partner 4: Bank BRI */}
-                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
-                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                                    <rect x="4" y="6" width="28" height="24" rx="6" fill="#E0E7FF" />
-                                    <rect x="10" y="12" width="16" height="12" rx="2" stroke="#1E40AF" strokeWidth="2.5" fill="none" />
-                                    <path d="M10 17h16" stroke="#F59E0B" strokeWidth="2.5" />
-                                </svg>
-                                <span className="text-xs font-extrabold text-slate-700 text-center">
-                                    Bank BRI
-                                </span>
-                            </div>
-
-                            {/* Partner 5: PLN Nusantara */}
-                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
-                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                                    <circle cx="18" cy="18" r="16" fill="#FEF3C7" />
-                                    <path d="M20 8l-8 11h6l-2 9 8-11h-6l2-9z" fill="#D97706" />
-                                </svg>
-                                <span className="text-xs font-extrabold text-slate-700 text-center">
-                                    PLN Nusantara
-                                </span>
-                            </div>
-
-                            {/* Partner 6: Gamelab Indonesia */}
-                            <div className="bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 rounded-md px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 transition">
-                                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                                    <rect x="4" y="6" width="28" height="24" rx="6" fill="#D1FAE5" />
-                                    <path d="M14 14l-4 4 4 4M22 14l4 4-4 4M19 13l-2 10" stroke="#047857" strokeWidth="2.3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                                <span className="text-xs font-extrabold text-slate-700 text-center">
-                                    Gamelab ID
-                                </span>
+                            <div className="animate-partner-marquee items-center">
+                                {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((partner, idx) => (
+                                    <div
+                                        key={`${partner.slug}-${idx}`}
+                                        aria-hidden={idx >= PARTNER_LOGOS.length}
+                                        className="flex items-center gap-2.5 px-6 sm:px-9 shrink-0 select-none opacity-85 hover:opacity-100 transition-opacity duration-200"
+                                        title={partner.name}
+                                    >
+                                        <img
+                                            src={`https://cdn.simpleicons.org/${partner.slug}`}
+                                            alt={idx < PARTNER_LOGOS.length ? `Logo ${partner.name}` : ''}
+                                            className="h-7 w-auto sm:h-8 max-w-[110px] object-contain"
+                                            loading="lazy"
+                                            onError={(e) => {
+                                                e.currentTarget.style.display = 'none';
+                                            }}
+                                        />
+                                        <span className="text-sm sm:text-[15px] font-bold tracking-tight text-slate-700 whitespace-nowrap">
+                                            {partner.name}
+                                        </span>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>
@@ -519,7 +513,7 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
             </div>
 
             {/* FOOTER */}
-            <footer className="bg-green-950 text-white border-t border-green-900">
+            <footer className="bg-green-950 text-white border-t border-green-900 pb-24 lg:pb-0">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
                     <div className="sm:col-span-2">
                         <div className="flex items-center gap-2.5 mb-3">
@@ -618,6 +612,8 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
                     </p>
                 </div>
             </footer>
+
+            <MobileBottomNav items={PUBLIC_MENU_ITEMS} isActive={isMenuActive} />
         </div>
     );
 }
