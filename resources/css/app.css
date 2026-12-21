@@ -45,7 +45,7 @@
 .animate-partner-marquee {
     display: flex;
     width: max-content;
-    animation: partner-marquee 34s linear infinite;
+    animation: partner-marquee 160s linear infinite;
     will-change: transform;
 }
 

@@ -5,18 +5,16 @@ import {
     Award,
     BookOpen,
     Building2,
-    Camera,
     ChevronRight,
-    Heart,
     Laptop,
     Mail,
     MapPin,
     Phone,
-    PlaySquare,
     Users,
 } from 'lucide-react';
 import FlashToastListener from '../components/FlashToastListener';
 import PublicNavbar, { PUBLIC_MENU_ITEMS } from '../components/PublicNavbar';
+import PublicFooter from '../components/PublicFooter';
 import MobileBottomNav from '../components/MobileBottomNav';
 
 const DEFAULT_JURUSAN = [
@@ -211,21 +209,21 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
                                     <div
                                         key={`${partner.slug}-${idx}`}
                                         aria-hidden={idx >= PARTNER_LOGOS.length}
-                                        className="flex items-center gap-2.5 px-6 sm:px-9 shrink-0 select-none opacity-85 hover:opacity-100 transition-opacity duration-500"
+                                        className="flex items-center gap-1.5 px-3 sm:px-4 shrink-0 select-none opacity-85 hover:opacity-100 transition-opacity duration-200"
                                         title={partner.name}
                                     >
                                         <img
                                             src={`https://cdn.simpleicons.org/${partner.slug}`}
                                             alt={idx < PARTNER_LOGOS.length ? `Logo ${partner.name}` : ''}
-                                            className="h-7 w-auto sm:h-8 max-w-[110px] object-contain"
+                                            className="h-11 w-auto sm:h-8 max-w-[110px] object-contain"
                                             loading="lazy"
                                             onError={(e) => {
                                                 e.currentTarget.style.display = 'none';
                                             }}
                                         />
-                                        <span className="text-sm sm:text-[15px] font-bold tracking-tight text-slate-700 whitespace-nowrap">
+                                        {/* <span className="text-sm sm:text-[15px] font-bold tracking-tight text-slate-700 whitespace-nowrap">
                                             {partner.name}
-                                        </span>
+                                        </span> */}
                                     </div>
                                 ))}
                             </div>
@@ -513,105 +511,7 @@ export default function Welcome({ jurusans = [], activeWave = null }) {
             </div>
 
             {/* FOOTER */}
-            <footer className="bg-green-950 text-white border-t border-green-900 pb-24 lg:pb-0">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
-                    <div className="sm:col-span-2">
-                        <div className="flex items-center gap-2.5 mb-3">
-                            <img src="/logo-amt.webp" alt="Logo" className="h-10 w-auto" />
-                            <p className="font-extrabold text-base">
-                                PPDB SMK AL-MUJTAMA' PAMEKASAN
-                            </p>
-                        </div>
-                        <p className="text-emerald-100/80 max-w-md leading-relaxed">
-                            SMK AL-MUJTAMA' Pamekasan berkomitmen untuk mencetak generasi yang cerdas secara intelektual dan memiliki kedalaman spiritual yang kuat.
-                        </p>
-                        <div className="flex gap-3 mt-4">
-                            <a
-                                href="https://www.tiktok.com/@smkalmujtama?is_from_webapp=1&sender_device=pc"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="size-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-yellow-400 hover:text-green-950 transition text-xs font-extrabold"
-                            >
-                                TT
-                            </a>
-                            <a
-                                href="https://www.instagram.com/smk_almujtama?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label="Instagram"
-                                className="size-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-yellow-400 hover:text-green-950 transition"
-                            >
-                                <Camera className="w-4 h-4" />
-                            </a>
-                            <a
-                                href="https://youtube.com/@smkalmujtama?si=Vk7bjSLToNdefgua"
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label="YouTube"
-                                className="size-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-yellow-400 hover:text-green-950 transition"
-                            >
-                                <PlaySquare className="w-4 h-4" />
-                            </a>
-                        </div>
-                    </div>
-
-                    <div>
-                        <p className="font-extrabold text-base text-yellow-400 mb-3">Navigasi</p>
-                        <ul className="space-y-2 text-emerald-100/80">
-                            <li>
-                                <Link href="/profile" className="hover:text-white transition">
-                                    Profile Sekolah
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/informasi" className="hover:text-white transition">
-                                    Informasi PPDB
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/brosur" className="hover:text-white transition">
-                                    Brosur Pendaftaran
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/kontak" className="hover:text-white transition">
-                                    Kontak Panitia
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <p className="font-extrabold text-base text-yellow-400 mb-3">Jadwal</p>
-                        {activeWave ? (
-                            <>
-                                <p className="text-emerald-100/80">
-                                    Pendaftaran ({activeWave.name}): {activeWave.start_date_formatted} s.d.{' '}
-                                    {activeWave.end_date_formatted}
-                                </p>
-                                <p className="text-emerald-100/80 mt-1">
-                                    Pengumuman: Sesuai jadwal gelombang
-                                </p>
-                            </>
-                        ) : (
-                            <>
-                                <p className="text-emerald-100/80">
-                                    Pendaftaran: Lihat halaman Informasi
-                                </p>
-                                <p className="text-emerald-100/80 mt-1">
-                                    Pengumuman: Diumumkan melalui portal
-                                </p>
-                            </>
-                        )}
-                    </div>
-                </div>
-                <div className="border-t border-white/10 py-5 px-4 sm:px-6 max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-emerald-100/60 text-center">
-                    <p>© {currentYear || 2026} PPDB SMK Al-Mujtama' Pamekasan. All rights reserved.</p>
-                    <p className="flex items-center gap-1">
-                        Made with <Heart className="w-3.5 h-3.5 text-red-400 fill-red-400" /> by Alfiansyah
-                    </p>
-                </div>
-            </footer>
+            <PublicFooter activeWave={activeWave} />
 
             <MobileBottomNav items={PUBLIC_MENU_ITEMS} isActive={isMenuActive} />
         </div>
